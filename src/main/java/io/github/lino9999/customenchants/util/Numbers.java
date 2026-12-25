@@ -15,11 +15,11 @@ public final class Numbers {
         try {
             result = Integer.parseInt(value);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("Expected a whole number.");
+            throw new IllegalArgumentException("Skriv et helt tall.");
         }
         if (result < minimum || result > maximum)
             throw new IllegalArgumentException(
-                    "Number must be between " + minimum + " and " + maximum + ".");
+                    "Tallet må være mellom " + minimum + " og " + maximum + ".");
         return result;
     }
 

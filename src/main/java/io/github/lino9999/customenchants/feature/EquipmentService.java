@@ -72,7 +72,7 @@ public final class EquipmentService {
         Settings.Equipment equipment =
                 (type.equals("set") ? plugin.settings().sets() : plugin.settings().weapons())
                         .get(id);
-        if (equipment == null) throw new IllegalArgumentException("Unknown " + type + ": " + id);
+        if (equipment == null) throw new IllegalArgumentException("Ukjent sett eller våpen: " + id);
         List<ItemStack> result = new ArrayList<>();
         equipment
                 .pieces()
@@ -90,13 +90,13 @@ public final class EquipmentService {
                                                     Text.color("&7" + equipment.name()),
                                                     Text.color(
                                                             type.equals("set")
-                                                                    ? "&7Wear the full set to"
-                                                                            + " activate its bonus."
-                                                                    : "&7Required set: "
+                                                                    ? "&fBruk hele settet"
+                                                                            + " for å få bonusen."
+                                                                    : "&fKrever settet: "
                                                                             + (equipment
                                                                                             .requiredSet()
                                                                                             .isEmpty()
-                                                                                    ? "None"
+                                                                                    ? "ingen"
                                                                                     : equipment
                                                                                             .requiredSet())))
                                             : piece.lore().stream().map(Text::color).toList());
@@ -138,7 +138,7 @@ public final class EquipmentService {
 
     public List<ItemStack> kitItems(String id) {
         Settings.Kit kit = plugin.settings().kits().get(id);
-        if (kit == null) throw new IllegalArgumentException("Unknown kit: " + id);
+        if (kit == null) throw new IllegalArgumentException("Ukjent utstyr: " + id);
         List<ItemStack> items = new ArrayList<>();
         for (String entry : kit.items()) {
             String[] pair = entry.split(":", 3);
@@ -160,16 +160,16 @@ public final class EquipmentService {
 
     public void claim(Player player, String id, boolean bypass) {
         Settings.Kit kit = plugin.settings().kits().get(id);
-        if (kit == null) throw new IllegalArgumentException("Unknown kit: " + id);
+        if (kit == null) throw new IllegalArgumentException("Ukjent utstyr: " + id);
         if (!bypass && !player.hasPermission("customenchants.kit." + id))
-            throw new IllegalArgumentException("You do not have permission to claim this kit.");
+            throw new IllegalArgumentException("Du har ikke tilgang til dette utstyret.");
         NamespacedKey key = plugin.items().key("kit_" + id);
         long ready =
                 player.getPersistentDataContainer().getOrDefault(key, PersistentDataType.LONG, 0L);
         long now = System.currentTimeMillis();
         if (!bypass && ready > now)
             throw new IllegalArgumentException(
-                    "This kit is available in " + ((ready - now + 999) / 1000) + " seconds.");
+                    "Du kan hente dette igjen om " + ((ready - now + 59999) / 60000) + " minutter.");
         List<ItemStack> items = kitItems(id);
         Inventories.give(player, items);
         if (!bypass)
@@ -179,7 +179,7 @@ public final class EquipmentService {
 
     public void reset(Player player, String id) {
         if (!plugin.settings().kits().containsKey(id))
-            throw new IllegalArgumentException("Unknown kit: " + id);
+            throw new IllegalArgumentException("Ukjent utstyr: " + id);
         player.getPersistentDataContainer().remove(plugin.items().key("kit_" + id));
     }
 }

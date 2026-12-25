@@ -14,7 +14,7 @@ public final class PaymentService {
             case "LEVELS" -> {
                 if (player.getLevel() < group.cost())
                     throw new IllegalArgumentException(
-                            "You need " + group.cost() + " experience levels.");
+                            "Du trenger " + group.cost() + " erfaringsnivåer.");
                 player.giveExpLevels(-group.cost());
             }
             case "MONEY" -> new EconomyService().withdraw(player, group.cost());

@@ -22,7 +22,7 @@ public final class Experience {
     public static void spend(Player player, int cost) {
         int total = total(player);
         if (total < cost)
-            throw new IllegalArgumentException("You need " + cost + " experience points.");
+            throw new IllegalArgumentException("Du trenger " + cost + " erfaringspoeng.");
         if (cost == 0) return;
         player.setExp(0);
         player.setLevel(0);

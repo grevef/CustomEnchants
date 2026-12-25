@@ -1,6 +1,6 @@
 acid_edge:
-  title: Acid Edge
-  summary: Corrodes the enemy's armor durability with each hit.
+  title: 'Syreegg'
+  summary: 'Tærer på rustningen til fienden for hvert treff.'
   rarity: EPIC
   events:
   - MELEE_HIT
@@ -28,8 +28,8 @@ acid_edge:
       actions:
       - mend_armor | -2 -> defender
 aegis_stance:
-  title: Aegis Stance
-  summary: Grants damage resistance briefly when struck.
+  title: 'Skjoldstilling'
+  summary: 'Gir kort motstand mot skade når du blir truffet.'
   rarity: EPIC
   events:
   - DEFEND_HIT
@@ -48,8 +48,8 @@ aegis_stance:
       actions:
       - grant_potion | DAMAGE_RESISTANCE | 1 | 60 -> defender
 angler_lore:
-  title: Angler Lore
-  summary: Multiplies experience earned from successful fishing catches.
+  title: 'Fiskerlærdom'
+  summary: 'Gir mer erfaring når du får fisk.'
   rarity: RARE
   events:
   - FISH_CATCH
@@ -72,8 +72,8 @@ angler_lore:
       actions:
       - set_xp_drop | {event.xp}
 anvil_guard:
-  title: Anvil Guard
-  summary: Repairs your armor at the cost of halving outgoing damage.
+  title: 'Amboltvern'
+  summary: 'Reparerer rustningen din, men halverer skaden du gjør.'
   rarity: MYTHIC
   events:
   - MELEE_HIT
@@ -117,8 +117,8 @@ anvil_guard:
       - halve_damage
       - emit_particles | BLOCK_DUST | 20 | 1
 arbiter_wrath:
-  title: Arbiter Wrath
-  summary: Grants regeneration to you or wither to your foe.
+  title: 'Dommerens vrede'
+  summary: 'Gir deg regenerering eller fienden visnelse.'
   rarity: MYTHIC
   events:
   - DEFEND_HIT
@@ -157,8 +157,8 @@ arbiter_wrath:
       - grant_potion | POISON | 0 | 100 -> attacker
       - grant_potion | REGENERATION | 1 | 100 -> defender
 arc_slash:
-  title: Arc Slash
-  summary: Damages nearby enemies around your primary melee target.
+  title: 'Buehugg'
+  summary: 'Skader fiender rundt målet du slår.'
   rarity: EPIC
   events:
   - MELEE_HIT
@@ -201,8 +201,8 @@ arc_slash:
       actions:
       - inflict_damage | [rand | 2..3] -> area[range=7,filter=living]
 archer_bane:
-  title: Archer Bane
-  summary: Deals heavy bonus damage to foes holding a bow.
+  title: 'Bueskytterens bane'
+  summary: 'Gjør mye ekstra skade på fiender som holder en bue.'
   rarity: EPIC
   events:
   - RANGED_HIT
@@ -239,8 +239,8 @@ archer_bane:
       actions:
       - boost_damage | [rand | 50..100] -> attacker
 arrow_storm:
-  title: Arrow Storm
-  summary: Rains a volley of arrows down upon your bow target.
+  title: 'Pilstorm'
+  summary: 'Lar det regne piler over målet du skyter.'
   rarity: EPIC
   events:
   - RANGED_HIT
@@ -264,8 +264,8 @@ arrow_storm:
       actions:
       - volley_arrows -> defender
 arterial_cut:
-  title: Arterial Cut
-  summary: Inflicts rapid bleeding ticks on your melee target.
+  title: 'Pulsårekutt'
+  summary: 'Gir målet en rask blødning.'
   rarity: EPIC
   events:
   - MELEE_HIT
@@ -334,8 +334,8 @@ arterial_cut:
       - delay_ticks | 20
       - inflict_damage | [rand | 1..3] -> defender
 ash_rebirth:
-  title: Ash Rebirth
-  summary: Prevents a fatal blow and restores you to full health.
+  title: 'Født av aske'
+  summary: 'Stopper et dødelig slag og gir deg full helse.'
   rarity: CELESTIAL
   events:
   - DEFEND_HIT
@@ -369,8 +369,8 @@ ash_rebirth:
       actions:
       - prevent_death -> defender
 axe_bulwark:
-  title: Axe Bulwark
-  summary: Reduces incoming damage from axe-wielding attackers.
+  title: 'Øksevern'
+  summary: 'Du tar mindre skade fra angripere med øks.'
   rarity: EPIC
   events:
   - DEFEND_HIT
@@ -407,8 +407,8 @@ axe_bulwark:
       actions:
       - reduce_damage | 8 -> defender
 axe_savagery:
-  title: Axe Savagery
-  summary: Multiplies damage dealt against other axe wielders.
+  title: 'Økseraseri'
+  summary: 'Gjør mer skade på andre som bruker øks.'
   rarity: MYTHIC
   events:
   - MELEE_HIT
@@ -445,8 +445,8 @@ axe_savagery:
       actions:
       - boost_damage | [rand | 25..100] -> defender
 backfire_brace:
-  title: Backfire Brace
-  summary: Triggers a concussive blast on attackers who shoot you.
+  title: 'Tilbakeslag'
+  summary: 'Gir en trykkbølge mot dem som skyter deg.'
   rarity: MYTHIC
   events:
   - DEFEND_PROJECTILE
@@ -472,8 +472,8 @@ backfire_brace:
       - detonate_tnt | 1 -> attacker
       - play_sound | ENCHANT_THORNS_HIT | 1 | 1 -> defender
 barbed_line:
-  title: Barbed Line
-  summary: Inflicts direct damage when hooking an entity with a rod.
+  title: 'Piggsnøre'
+  summary: 'Skader det du får på kroken.'
   rarity: EPIC
   events:
   - ROD_SNARE
@@ -526,8 +526,8 @@ barbed_line:
       actions:
       - inflict_damage | 27 -> defender
 bastion_weave:
-  title: Bastion Weave
-  summary: Reduces damage taken from all combat sources.
+  title: 'Festningsvev'
+  summary: 'Du tar mindre skade fra alle angrep i kamp.'
   rarity: EPIC
   events:
   - DEFEND_HIT
@@ -557,8 +557,8 @@ bastion_weave:
       actions:
       - reduce_damage | 45
 battle_aura:
-  title: Battle Aura
-  summary: Emits combat particles and sound cues when striking foes.
+  title: 'Kampaura'
+  summary: 'Lager partikler og lyder når du treffer fiender.'
   rarity: COMMON
   events:
   - MELEE_HIT
@@ -585,8 +585,8 @@ battle_aura:
       - emit_particles | SMOKE_LARGE | 50 | 1 -> defender
       - play_sound | ENTITY_GHAST_SCREAM
 blade_bulwark:
-  title: Blade Bulwark
-  summary: Reduces incoming damage from sword-wielding attackers.
+  title: 'Klingevern'
+  summary: 'Du tar mindre skade fra angripere med sverd.'
   rarity: EPIC
   events:
   - DEFEND_HIT
@@ -630,8 +630,8 @@ blade_bulwark:
       actions:
       - reduce_damage | [rand | 18..22] -> defender
 blast_pick:
-  title: Blast Pick
-  summary: Triggers a controlled blast while breaking blocks.
+  title: 'Sprenghakke'
+  summary: 'Utløser en kontrollert sprengning når du hakker.'
   rarity: UNCOMMON
   events:
   - RANGED_HIT
@@ -665,8 +665,8 @@ blast_pick:
       actions:
       - detonate_tnt -> defender
 blast_ward:
-  title: Blast Ward
-  summary: Nullifies explosion damage and mends your health.
+  title: 'Sprengvern'
+  summary: 'Stopper skade fra eksplosjoner og heler deg.'
   rarity: EPIC
   events:
   - BLAST_HURT
@@ -690,8 +690,8 @@ blast_ward:
       - cancel_event
       - restore_health | [rand | 1..2]
 blaze_coven:
-  title: Blaze Coven
-  summary: Summons blaze guardians to assist you when taking damage.
+  title: 'Flammefølge'
+  summary: 'Tilkaller flammeånder som hjelper deg når du tar skade.'
   rarity: EPIC
   events:
   - DEFEND_HIT
@@ -749,8 +749,8 @@ blaze_coven:
       actions:
       - summon_guardian | BLAZE | 8 | 5 -> defender
 blight_ward:
-  title: Blight Ward
-  summary: Inflicts wither decay on melee attackers.
+  title: 'Visnevern'
+  summary: 'Gir visnelse til dem som slår deg.'
   rarity: RARE
   events:
   - DEFEND_HIT
@@ -784,8 +784,8 @@ blight_ward:
       actions:
       - grant_potion | WITHER | 1 | 100 -> attacker
 blood_frenzy:
-  title: Blood Frenzy
-  summary: Grants strength and mining fatigue during close combat.
+  title: 'Blodrus'
+  summary: 'Gir styrke, men tregere graving, i nærkamp.'
   rarity: UNCOMMON
   events:
   - MELEE_HIT
@@ -825,8 +825,8 @@ blood_frenzy:
       - grant_potion | SLOW_DIGGING | 1 | 100 -> attacker
       - grant_potion | INCREASE_DAMAGE | 1 | 100 -> attacker
 bore_drill:
-  title: Bore Drill
-  summary: Carves a directional tunnel ahead of your mining angle.
+  title: 'Tunnelbor'
+  summary: 'Borer en tunnel i retningen du graver.'
   rarity: EPIC
   events:
   - BLOCK_BREAK
@@ -907,8 +907,8 @@ bore_drill:
       - break_block -> tunnel_area[bounds=1x3x5,direction=STRAIGHT] [when:{player.pitch} >= -10 && {player.pitch} <= 10 =>
         allow]
 bow_snatch:
-  title: Bow Snatch
-  summary: Disarms the target's held item when struck by an arrow.
+  title: 'Avvæpnende pil'
+  summary: 'Pilen slår gjenstanden ut av hånden på målet.'
   rarity: CELESTIAL
   events:
   - MELEE_HIT
@@ -931,8 +931,8 @@ bow_snatch:
       actions:
       - disarm_hand -> defender
 buckle_snap:
-  title: Buckle Snap
-  summary: Knocks a random piece of armor into the target's inventory.
+  title: 'Spennebrudd'
+  summary: 'Slår en tilfeldig rustningsdel av målet og inn i ryggsekken deres.'
   rarity: MYTHIC
   events:
   - MELEE_HIT
@@ -944,52 +944,52 @@ buckle_snap:
       delay: 6
       actions:
       - strip_random_armor -> defender
-      - send_message | &e&lA piece of your armor was knocked loose! -> defender
+      - send_message | &e&lEn del av rustningen din ble slått løs! -> defender
     2:
       rate: 0.8
       delay: 6
       actions:
       - strip_random_armor -> defender
-      - send_message | &e&lA piece of your armor was knocked loose! -> defender
+      - send_message | &e&lEn del av rustningen din ble slått løs! -> defender
     3:
       rate: 1.0
       delay: 6
       actions:
       - strip_random_armor -> defender
-      - send_message | &e&lA piece of your armor was knocked loose! -> defender
+      - send_message | &e&lEn del av rustningen din ble slått løs! -> defender
     4:
       rate: 1.2
       delay: 6
       actions:
       - strip_random_armor -> defender
-      - send_message | &e&lA piece of your armor was knocked loose! -> defender
+      - send_message | &e&lEn del av rustningen din ble slått løs! -> defender
     5:
       rate: 1.4
       delay: 6
       actions:
       - strip_random_armor -> defender
-      - send_message | &e&lA piece of your armor was knocked loose! -> defender
+      - send_message | &e&lEn del av rustningen din ble slått løs! -> defender
     6:
       rate: 1.6
       delay: 6
       actions:
       - strip_random_armor -> defender
-      - send_message | &e&lA piece of your armor was knocked loose! -> defender
+      - send_message | &e&lEn del av rustningen din ble slått løs! -> defender
     7:
       rate: 1.8
       delay: 6
       actions:
       - strip_random_armor -> defender
-      - send_message | &e&lA piece of your armor was knocked loose! -> defender
+      - send_message | &e&lEn del av rustningen din ble slått løs! -> defender
     8:
       rate: 2
       delay: 6
       actions:
       - strip_random_armor -> defender
-      - send_message | &e&lA piece of your armor was knocked loose! -> defender
+      - send_message | &e&lEn del av rustningen din ble slått løs! -> defender
 bulwark_plate:
-  title: Bulwark Plate
-  summary: Reduces damage received from enemy bow attacks.
+  title: 'Pilvern'
+  summary: 'Du tar mindre skade fra fiender med bue.'
   rarity: EPIC
   events:
   - DEFEND_HIT
@@ -1033,8 +1033,8 @@ bulwark_plate:
       actions:
       - reduce_damage | 10 -> defender
 cinder_draw:
-  title: Cinder Draw
-  summary: Ignites targets struck by your arrows.
+  title: 'Glødepil'
+  summary: 'Setter fyr på det pilene dine treffer.'
   rarity: RARE
   events:
   - MELEE_HIT
@@ -1062,8 +1062,8 @@ cinder_draw:
       - emit_particles | BURN | 3 | 20
       - ignite_target | 6 -> defender
 cinder_nova:
-  title: Cinder Nova
-  summary: Ignites nearby entities in a fiery ring when shooting.
+  title: 'Glødering'
+  summary: 'Setter fyr på alt rundt i en ring når du skyter.'
   rarity: EPIC
   events:
   - RANGED_HIT
@@ -1097,8 +1097,8 @@ cinder_nova:
       actions:
       - launch_fireball -> defender
 clear_mind:
-  title: Clear Mind
-  summary: Purges blindness and grants night vision when struck.
+  title: 'Klart sinn'
+  summary: 'Fjerner blindhet og gir nattsyn når du blir truffet.'
   rarity: MYTHIC
   events:
   - DEFEND_HIT
@@ -1125,8 +1125,8 @@ clear_mind:
       - clear_potion | BLINDNESS -> defender
       - grant_potion | NIGHT_VISION | 0 | 80 -> defender
 cleaver_souls:
-  title: Cleaver Souls
-  summary: Harvests souls into your axe upon slaying players.
+  title: 'Øksens sjeler'
+  summary: 'Samler sjeler i øksa når du dreper spillere.'
   rarity: CELESTIAL
   events:
   - PLAYER_SLAY
@@ -1152,8 +1152,8 @@ cleaver_souls:
       - harvest_souls | 1
       - emit_particles | HEART | 1 | 0
 concussive_shot:
-  title: Concussive Shot
-  summary: Creates a blast upon arrow impact.
+  title: 'Sjokkpil'
+  summary: 'Pilen lager en eksplosjon der den treffer.'
   rarity: UNCOMMON
   events:
   - RANGED_HIT
@@ -1187,8 +1187,8 @@ concussive_shot:
       actions:
       - detonate_tnt -> defender
 creeping_doom:
-  title: Creeping Doom
-  summary: Summons volatile creepers when struck near death.
+  title: 'Krypende undergang'
+  summary: 'Tilkaller ustabile creepere når du er nær døden.'
   rarity: UNCOMMON
   events:
   - DEFEND_HIT
@@ -1261,8 +1261,8 @@ creeping_doom:
       - summon_guardian | CREEPER | 8 | 3 -> defender
       - grant_potion | BLINDNESS | 2 | 100 -> attacker
 crimson_thirst:
-  title: Crimson Thirst
-  summary: Restores your health a moment after landing a melee strike.
+  title: 'Rød tørst'
+  summary: 'Heler deg like etter at du har truffet i nærkamp.'
   rarity: RARE
   events:
   - MELEE_HIT
@@ -1289,8 +1289,8 @@ crimson_thirst:
       - delay_ticks | 40
       - restore_health | [rand | 1..6]
 crop_sweep:
-  title: Crop Sweep
-  summary: Harvests mature crops across a surrounding patch at once.
+  title: 'Avlingssveip'
+  summary: 'Høster modne avlinger i et helt område på én gang.'
   rarity: EPIC
   events:
   - BLOCK_BREAK
@@ -1343,8 +1343,8 @@ crop_sweep:
       actions:
       - break_block -> cube_area[size=3,any_tool=true]
 crossbow_mastery:
-  title: Crossbow Mastery
-  summary: Increases bolt damage when firing a crossbow.
+  title: 'Armbrøstmester'
+  summary: 'Boltene fra armbrøsten gjør mer skade.'
   rarity: RARE
   events:
   - RANGED_HIT
@@ -1381,8 +1381,8 @@ crossbow_mastery:
       actions:
       - boost_damage | [rand | 50..150] -> defender
 crushing_blow:
-  title: Crushing Blow
-  summary: Doubles the force of a landed strike.
+  title: 'Knusende slag'
+  summary: 'Dobler kraften i slaget.'
   rarity: RARE
   events:
   - RANGED_HIT
@@ -1411,8 +1411,8 @@ crushing_blow:
       actions:
       - double_damage -> defender
 dark_sight:
-  title: Dark Sight
-  summary: Illuminates dark surroundings while wearing the helmet.
+  title: 'Mørkesyn'
+  summary: 'Lyser opp mørket mens du har på hjelmen.'
   rarity: COMMON
   events:
   - ARMOR_PASSIVE
@@ -1425,8 +1425,8 @@ dark_sight:
       actions:
       - grant_potion | NIGHT_VISION | 0
 death_anchor:
-  title: Death Anchor
-  summary: Preserves the item in your inventory upon death.
+  title: 'Dødens anker'
+  summary: 'Du beholder gjenstanden når du dør.'
   rarity: CELESTIAL
   events:
   - COMBAT_DEATH
@@ -1453,8 +1453,8 @@ death_anchor:
       actions:
       - retain_on_death
 decay_shot:
-  title: Decay Shot
-  summary: Applies wither decay to targets hit by arrows.
+  title: 'Visnepil'
+  summary: 'Gir visnelse til det pilene dine treffer.'
   rarity: UNCOMMON
   events:
   - RANGED_HIT
@@ -1490,8 +1490,8 @@ decay_shot:
       actions:
       - grant_potion | WITHER | 1 | 100 -> defender
 deep_lung:
-  title: Deep Lung
-  summary: Replenishes oxygen reserves while mining underwater.
+  title: 'Dyp pust'
+  summary: 'Fyller på luft mens du graver under vann.'
   rarity: COMMON
   events:
   - BLOCK_BREAK
@@ -1509,8 +1509,8 @@ deep_lung:
       actions:
       - restore_air
 discord_bolt:
-  title: Discord Bolt
-  summary: Weakens and slows targets struck by arrows.
+  title: 'Splidspil'
+  summary: 'Gjør målet svakere og tregere når pilen treffer.'
   rarity: MYTHIC
   events:
   - RANGED_HIT
@@ -1549,8 +1549,8 @@ discord_bolt:
       - grant_potion | WITHER | 1 | 60 -> defender
       - grant_potion | WEAKNESS | 0 | 100 -> defender
 douse_guard:
-  title: Douse Guard
-  summary: Quenches flames on your body when taking fire damage.
+  title: 'Slukkevern'
+  summary: 'Slukker flammene når du tar brannskade.'
   rarity: RARE
   events:
   - DEFEND_HIT
@@ -1578,8 +1578,8 @@ douse_guard:
       - delay_ticks | 1
       - extinguish_target -> defender
 dread_aura:
-  title: Dread Aura
-  summary: Inflicts weakness and wither on attackers.
+  title: 'Fryktaura'
+  summary: 'Gir svakhet og visnelse til angripere.'
   rarity: MYTHIC
   events:
   - DEFEND_HIT
@@ -1617,8 +1617,8 @@ dread_aura:
       - grant_potion | WITHER | 1 | 60 -> attacker
       - grant_potion | WEAKNESS | 0 | 100 -> attacker
 duelist_render:
-  title: Duelist Render
-  summary: Deals extra damage to foes wielding a bow.
+  title: 'Duellantens klo'
+  summary: 'Gjør ekstra skade på fiender som bruker bue.'
   rarity: RARE
   events:
   - MELEE_HIT
@@ -1661,8 +1661,8 @@ duelist_render:
       actions:
       - boost_damage | [rand | 105..205]
 dull_edge:
-  title: Dull Edge
-  summary: Weakens and fatigues foes upon melee impact.
+  title: 'Sløv egg'
+  summary: 'Gjør fiender svake og slitne når du treffer.'
   rarity: EPIC
   events:
   - MELEE_HIT
@@ -1676,8 +1676,8 @@ dull_edge:
       actions:
       - grant_potion | SLOW_DIGGING | 0 | 100 -> defender
 dusk_shroud:
-  title: Dusk Shroud
-  summary: Blinds and withers struck targets for a brief period.
+  title: 'Skumringsslør'
+  summary: 'Gir målet blindhet og visnelse en kort stund.'
   rarity: RARE
   events:
   - MELEE_HIT
@@ -1709,8 +1709,8 @@ dusk_shroud:
       - grant_potion | WITHER | 0 | 60 -> defender
       - grant_potion | BLINDNESS | 0 | 60 -> defender
 ember_line:
-  title: Ember Line
-  summary: Ignites targets snared by your fishing hook.
+  title: 'Glosnøre'
+  summary: 'Setter fyr på det du får på kroken.'
   rarity: RARE
   events:
   - ROD_SNARE
@@ -1733,8 +1733,8 @@ ember_line:
       actions:
       - ignite_target | 40 -> defender
 eternal_edge:
-  title: Eternal Edge
-  summary: Keeps your weapon fully repaired during combat.
+  title: 'Evig egg'
+  summary: 'Holder våpenet helt gjennom hele kampen.'
   rarity: CELESTIAL
   events:
   - BLOCK_BREAK
@@ -1749,8 +1749,8 @@ eternal_edge:
       actions:
       - restore_durability
 excavator:
-  title: Excavator
-  summary: Breaks a 3x3 cube of compatible blocks at once.
+  title: 'Gravemaskin'
+  summary: 'Knuser et område på 3x3x3 passende blokker på én gang.'
   rarity: EPIC
   events:
   - BLOCK_BREAK
@@ -1804,8 +1804,8 @@ excavator:
       actions:
       - break_block -> cube_area[size=3]
 feast_edge:
-  title: Feast Edge
-  summary: Restores hunger points while landing attacks.
+  title: 'Festmåltid'
+  summary: 'Metter deg mens du angriper.'
   rarity: UNCOMMON
   events:
   - MELEE_HIT
@@ -1835,8 +1835,8 @@ feast_edge:
       actions:
       - restore_hunger | [rand | 1..4] -> attacker
 feather_step:
-  title: Feather Step
-  summary: Cushions landings with a chance to negate fall impact.
+  title: 'Fjærlett'
+  summary: 'Kan stoppe hele fallskaden når du lander.'
   rarity: EPIC
   events:
   - FALL_HURT
@@ -1859,8 +1859,8 @@ feather_step:
       actions:
       - cancel_event
 flame_ward:
-  title: Flame Ward
-  summary: Grants permanent fire resistance while worn.
+  title: 'Flammevern'
+  summary: 'Gir varig brannmotstand mens du har den på.'
   rarity: EPIC
   events:
   - ARMOR_PASSIVE
@@ -1873,8 +1873,8 @@ flame_ward:
       actions:
       - grant_potion | FIRE_RESISTANCE | 0
 fleet_foot:
-  title: Fleet Foot
-  summary: Grants a passive movement speed bonus while worn.
+  title: 'Lett på foten'
+  summary: 'Du går raskere mens du har den på.'
   rarity: MYTHIC
   events:
   - ARMOR_PASSIVE
@@ -1897,8 +1897,8 @@ fleet_foot:
       actions:
       - grant_potion | SPEED | 2
 fortune_tide:
-  title: Fortune Tide
-  summary: Grants temporary luck after reeling in a catch.
+  title: 'Lykkebølge'
+  summary: 'Gir flaks en stund etter at du har fått fisk.'
   rarity: EPIC
   events:
   - INTERACT_RIGHT
@@ -1921,8 +1921,8 @@ fortune_tide:
       actions:
       - grant_potion | LUCK | 3 | 1000
 frost_brand:
-  title: Frost Brand
-  summary: Chills melee targets with lingering slowness.
+  title: 'Frostmerke'
+  summary: 'Kjøler ned målet så det går tregere.'
   rarity: EPIC
   events:
   - MELEE_HIT
@@ -1946,8 +1946,8 @@ frost_brand:
       actions:
       - grant_potion | SLOW | 1 | 100 -> defender
 gill_weave:
-  title: Gill Weave
-  summary: Allows effortless breathing beneath the water surface.
+  title: 'Gjellevev'
+  summary: 'Lar deg puste fritt under vann.'
   rarity: COMMON
   events:
   - ARMOR_PASSIVE
@@ -1960,8 +1960,8 @@ gill_weave:
       actions:
       - grant_potion | WATER_BREATHING | 0
 glacier_edge:
-  title: Glacier Edge
-  summary: Slows targets and inflicts frost damage on melee hits.
+  title: 'Breegg'
+  summary: 'Gjør målet tregt og gir frostskade når du treffer.'
   rarity: EPIC
   events:
   - MELEE_HIT
@@ -2035,8 +2035,8 @@ glacier_edge:
       - inflict_damage | 2 -> defender
       - crimson_burst -> defender
 gourd_visage:
-  title: Gourd Visage
-  summary: Temporarily obscures the target's view with a carved pumpkin.
+  title: 'Gresskarhode'
+  summary: 'Dekker synet til målet med et utskåret gresskar en stund.'
   rarity: CELESTIAL
   events:
   - MELEE_HIT
@@ -2075,8 +2075,8 @@ gourd_visage:
       - mask_vision | 80 -> defender
       - broadcast_sound | BLOCK_ANVIL_LAND
 grain_sower:
-  title: Grain Sower
-  summary: Sows wheat seeds across nearby tilled soil upon use.
+  title: 'Kornsåer'
+  summary: 'Sår hvete på dyrket jord rundt deg.'
   rarity: EPIC
   events:
   - INTERACT_RIGHT
@@ -2105,8 +2105,8 @@ grain_sower:
       actions:
       - sow_seeds | 1
 grappling_shot:
-  title: Grappling Shot
-  summary: Draws bow targets closer upon arrow impact.
+  title: 'Gripepil'
+  summary: 'Drar målet nærmere når pilen treffer.'
   rarity: RARE
   events:
   - MOB_HIT
@@ -2129,8 +2129,8 @@ grappling_shot:
       actions:
       - draw_closer | 2 -> defender
 grave_call:
-  title: Grave Call
-  summary: Summons zombie guardians to retaliate when you are hit.
+  title: 'Gravens kall'
+  summary: 'Tilkaller zombier som slår tilbake når du blir truffet.'
   rarity: RARE
   events:
   - DEFEND_HIT
@@ -2189,8 +2189,8 @@ grave_call:
       actions:
       - summon_guardian | ZOMBIE | 8 | 5 -> defender
 grim_burden:
-  title: Grim Burden
-  summary: Inflicts slowness and mining fatigue on melee attackers.
+  title: 'Tung byrde'
+  summary: 'Gjør dem som slår deg trege og slitne.'
   rarity: RARE
   events:
   - DEFEND_HIT
@@ -2209,8 +2209,8 @@ grim_burden:
       actions:
       - grant_potion | SLOW_DIGGING | 1 | 100 -> attacker
 guardian_wing:
-  title: Guardian Wing
-  summary: Grants speed when landing after gliding.
+  title: 'Vokterens vinge'
+  summary: 'Gir fart når du lander etter å ha glidd.'
   rarity: EPIC
   events:
   - FALL_HURT
@@ -2233,8 +2233,8 @@ guardian_wing:
       actions:
       - grant_potion | SPEED | 2 | 60
 heavy_impact:
-  title: Heavy Impact
-  summary: Deals extra flat damage during melee attacks.
+  title: 'Tungt treff'
+  summary: 'Gjør ekstra skade i nærkamp.'
   rarity: RARE
   events:
   - MELEE_HIT
@@ -2262,8 +2262,8 @@ heavy_impact:
       actions:
       - inflict_damage | 4 -> attacker
 hell_bane:
-  title: Hell Bane
-  summary: Increases damage dealt to Nether-dwelling creatures.
+  title: 'Nethers bane'
+  summary: 'Gjør mer skade på skapninger fra Nether.'
   rarity: RARE
   events:
   - MOB_HIT
@@ -2307,8 +2307,8 @@ hell_bane:
       actions:
       - boost_damage | [rand | 10..40] -> attacker
 hell_prowess:
-  title: Hell Prowess
-  summary: Increases combat damage while fighting in the Nether.
+  title: 'Nethers mester'
+  summary: 'Gjør mer skade når du slåss i Nether.'
   rarity: EPIC
   events:
   - MOB_HIT
@@ -2337,8 +2337,8 @@ hell_prowess:
       actions:
       - boost_damage | 50
 hell_volley:
-  title: Hell Volley
-  summary: Sets nearby monsters ablaze when firing arrows.
+  title: 'Helvetessalve'
+  summary: 'Setter fyr på monstre i nærheten når du skyter.'
   rarity: RARE
   events:
   - RANGED_HIT
@@ -2372,8 +2372,8 @@ hell_volley:
       actions:
       - launch_fireball -> defender
 hex_fatigue:
-  title: Hex Fatigue
-  summary: Slows a target's mining and swing speed on hit.
+  title: 'Trøtthetshex'
+  summary: 'Målet graver og slår tregere når du treffer.'
   rarity: EPIC
   events:
   - MELEE_HIT
@@ -2392,8 +2392,8 @@ hex_fatigue:
       actions:
       - grant_potion | SLOW_DIGGING | 1 | 100 -> defender
 hex_ward:
-  title: Hex Ward
-  summary: Weakens attackers who land blows against you.
+  title: 'Heksevern'
+  summary: 'Gjør angripere svakere når de treffer deg.'
   rarity: RARE
   events:
   - DEFEND_HIT
@@ -2432,8 +2432,8 @@ hex_ward:
       actions:
       - grant_potion | WEAKNESS | 0 | 120 -> attacker
 horn_rally:
-  title: Horn Rally
-  summary: Summons allied iron golems when sounding a goat horn.
+  title: 'Hornets kall'
+  summary: 'Tilkaller jerngolemer når du blåser i et bukkehorn.'
   rarity: EPIC
   events:
   - HORN_USE
@@ -2456,8 +2456,8 @@ horn_rally:
       actions:
       - summon_guardian | IRON_GOLEM | 5 | 2 | {player.name}'s Sentinel | true -> area[range=5,filter=all]
 hunter_souls:
-  title: Hunter Souls
-  summary: Harvests souls upon slaying hostile creatures.
+  title: 'Jegerens sjeler'
+  summary: 'Samler sjeler når du dreper monstre.'
   rarity: CELESTIAL
   events:
   - MOB_SLAY
@@ -2483,8 +2483,8 @@ hunter_souls:
       - harvest_souls | 1
       - emit_particles | HEART | 1 | 0
 impact_toss:
-  title: Impact Toss
-  summary: Sends your character tumbling back when absorbing heavy blows.
+  title: 'Tilbakekast'
+  summary: 'Kaster deg bakover når du tar imot harde slag.'
   rarity: EPIC
   events:
   - DEFEND_HIT
@@ -2513,8 +2513,8 @@ impact_toss:
       actions:
       - push_away | 0.4 -> defender
 inversion_ward:
-  title: Inversion Ward
-  summary: Poisons your attacker while granting you regeneration.
+  title: 'Omvendt vern'
+  summary: 'Forgifter angriperen og gir deg regenerering.'
   rarity: MYTHIC
   events:
   - DEFEND_HIT
@@ -2553,8 +2553,8 @@ inversion_ward:
       - grant_potion | POISON | 0 | 100 -> attacker
       - grant_potion | REGENERATION | 1 | 100 -> defender
 iron_sentinel:
-  title: Iron Sentinel
-  summary: Summons an iron golem sentinel to defend you when hit.
+  title: 'Jernvakt'
+  summary: 'Tilkaller en jerngolem som forsvarer deg når du blir truffet.'
   rarity: EPIC
   events:
   - DEFEND_HIT
@@ -2612,8 +2612,8 @@ iron_sentinel:
       actions:
       - summon_guardian | IRON_GOLEM | 8 | 4 -> defender
 iron_stance:
-  title: Iron Stance
-  summary: Absorbs incoming blows when defending in melee.
+  title: 'Jernstilling'
+  summary: 'Demper slag du tar imot i nærkamp.'
   rarity: UNCOMMON
   events:
   - DEFEND_HIT
@@ -2642,8 +2642,8 @@ iron_stance:
       actions:
       - cancel_event
 kiln_touch:
-  title: Kiln Touch
-  summary: Smelts mined ore drops into ingots on the spot.
+  title: 'Smelteovn'
+  summary: 'Smelter malmen du graver til barrer med en gang.'
   rarity: COMMON
   events:
   - BLOCK_BREAK
@@ -2667,8 +2667,8 @@ kiln_touch:
       actions:
       - smelt_drops
 kinetic_mend:
-  title: Kinetic Mend
-  summary: Repairs held equipment when struck by incoming projectiles.
+  title: 'Kraftreparasjon'
+  summary: 'Reparerer det du holder når du blir truffet av prosjektiler.'
   rarity: MYTHIC
   events:
   - DEFEND_MOB
@@ -2691,8 +2691,8 @@ kinetic_mend:
       actions:
       - mend_held_item | 2 -> defender
 lacerate:
-  title: Lacerate
-  summary: Opens bleeding wounds that damage and slow the defender over time.
+  title: 'Flenge'
+  summary: 'Åpner blødende sår som skader og sinker målet over tid.'
   rarity: MYTHIC
   events:
   - MELEE_HIT
@@ -2705,7 +2705,7 @@ lacerate:
       actions:
       - grant_potion | SLOW | 0 | 100 -> defender
       - inflict_damage | [rand | 1..3] -> defender
-      - send_message | &cYour wounds are bleeding! -> defender
+      - send_message | &cSårene dine blør! -> defender
       - delay_ticks | 20
       - inflict_damage | [rand | 1..3] -> defender
       - delay_ticks | 20
@@ -2716,7 +2716,7 @@ lacerate:
       actions:
       - grant_potion | SLOW | 0 | 100 -> defender
       - inflict_damage | [rand | 1..3] -> defender
-      - send_message | &cYour wounds are bleeding! -> defender
+      - send_message | &cSårene dine blør! -> defender
       - delay_ticks | 20
       - inflict_damage | [rand | 1..3] -> defender
       - delay_ticks | 20
@@ -2727,7 +2727,7 @@ lacerate:
       actions:
       - grant_potion | SLOW | 0 | 100 -> defender
       - inflict_damage | [rand | 1..3] -> defender
-      - send_message | &cYour wounds are bleeding! -> defender
+      - send_message | &cSårene dine blør! -> defender
       - delay_ticks | 20
       - inflict_damage | [rand | 1..3] -> defender
       - delay_ticks | 20
@@ -2738,14 +2738,14 @@ lacerate:
       actions:
       - grant_potion | SLOW | 0 | 100 -> defender
       - inflict_damage | [rand | 1..3] -> defender
-      - send_message | &cYour wounds are bleeding! -> defender
+      - send_message | &cSårene dine blør! -> defender
       - delay_ticks | 20
       - inflict_damage | [rand | 1..3] -> defender
       - delay_ticks | 20
       - inflict_damage | [rand | 1..3] -> defender
 last_stand:
-  title: Last Stand
-  summary: Restores health immediately after surviving a heavy hit.
+  title: 'Siste skanse'
+  summary: 'Heler deg med en gang du har overlevd et hardt treff.'
   rarity: MYTHIC
   events:
   - PLAYER_SLAY
@@ -2770,8 +2770,8 @@ last_stand:
       actions:
       - restore_health | 6 -> attacker
 lightning_rod:
-  title: Lightning Rod
-  summary: Ignites targets struck by a thrown trident.
+  title: 'Lynavleder'
+  summary: 'Setter fyr på det du treffer med en kastet trefork.'
   rarity: RARE
   events:
   - MELEE_HIT
@@ -2797,8 +2797,8 @@ lightning_rod:
       actions:
       - ignite_target | 40 -> defender
 lodestone_pull:
-  title: Lodestone Pull
-  summary: Draws attackers toward you when you take damage.
+  title: 'Magnetdrag'
+  summary: 'Drar angripere mot deg når du tar skade.'
   rarity: RARE
   events:
   - MELEE_HIT
@@ -2821,8 +2821,8 @@ lodestone_pull:
       actions:
       - draw_closer | 3 -> defender
 longshot:
-  title: Longshot
-  summary: Increases arrow damage dealt by bow attacks.
+  title: 'Langskudd'
+  summary: 'Pilene fra buen gjør mer skade.'
   rarity: EPIC
   events:
   - RANGED_HIT
@@ -2859,8 +2859,8 @@ longshot:
       actions:
       - boost_damage | [rand | 50..150] -> defender
 lucky_lure:
-  title: Lucky Lure
-  summary: Doubles the catch yielded from fishing.
+  title: 'Lykkesluk'
+  summary: 'Dobler fangsten når du fisker.'
   rarity: MYTHIC
   events:
   - FISH_CATCH
@@ -2883,8 +2883,8 @@ lucky_lure:
       actions:
       - multiply_drops | 1
 lumber_cleave:
-  title: Lumber Cleave
-  summary: Fells entire connected tree trunks in a single chop.
+  title: 'Tømmerhogger'
+  summary: 'Feller hele trestammen med ett hugg.'
   rarity: EPIC
   events:
   - BLOCK_BREAK
@@ -2907,8 +2907,8 @@ lumber_cleave:
       actions:
       - fell_tree -> hit_block
 magma_coat:
-  title: Magma Coat
-  summary: Sets melee attackers ablaze when they strike your armor.
+  title: 'Magmakappe'
+  summary: 'Setter fyr på dem som slår rustningen din.'
   rarity: UNCOMMON
   events:
   - DEFEND_HIT
@@ -2937,8 +2937,8 @@ magma_coat:
       actions:
       - ignite_target | 8 -> attacker
 magma_stride:
-  title: Magma Stride
-  summary: Solidifies lava underfoot into passable crust.
+  title: 'Magmagang'
+  summary: 'Gjør lava under føttene om til skorpe du kan gå på.'
   rarity: MYTHIC
   events:
   - ARMOR_PASSIVE
@@ -2951,8 +2951,8 @@ magma_stride:
       actions:
       - walk_on_lava
 marksman_foil:
-  title: Marksman Foil
-  summary: Deals extra arrow damage to foes wielding a sword.
+  title: 'Skarpskytterens svar'
+  summary: 'Pilene gjør ekstra skade på fiender med sverd.'
   rarity: RARE
   events:
   - RANGED_HIT
@@ -2997,8 +2997,8 @@ marksman_foil:
       actions:
       - boost_damage | [rand | 105..205]
 marrow_bane:
-  title: Marrow Bane
-  summary: Deals bonus damage against skeletons.
+  title: 'Margens bane'
+  summary: 'Gjør ekstra skade på skjeletter.'
   rarity: COMMON
   events:
   - MOB_HIT
@@ -3028,8 +3028,8 @@ marrow_bane:
       actions:
       - boost_damage | [rand | 10..40] -> attacker
 mist_veil:
-  title: Mist Veil
-  summary: Blinds attackers in a cloud of smoke when you are low on health.
+  title: 'Tåkeslør'
+  summary: 'Blinder angripere i en røyksky når du har lite helse.'
   rarity: RARE
   events:
   - DEFEND_HIT
@@ -3102,8 +3102,8 @@ mist_veil:
       - emit_particles | CLOUD | 200 | 3 -> defender
       - grant_potion | BLINDNESS | 2 | 120 -> attacker
 monster_slayer:
-  title: Monster Slayer
-  summary: Amplifies melee damage dealt to hostile monsters.
+  title: 'Monsterdreper'
+  summary: 'Gjør mer skade på monstre i nærkamp.'
   rarity: MYTHIC
   events:
   - MOB_HIT
@@ -3140,8 +3140,8 @@ monster_slayer:
       actions:
       - boost_damage | [rand | 10..40] -> attacker
 moon_shroud:
-  title: Moon Shroud
-  summary: Freezes and blinds foes struck during the night.
+  title: 'Måneslør'
+  summary: 'Fryser og blinder fiender du treffer om natten.'
   rarity: RARE
   events:
   - MOB_HIT
@@ -3170,8 +3170,8 @@ moon_shroud:
       actions:
       - grant_potion | SLOW | 10 | 400 -> defender
 nimble_grip:
-  title: Nimble Grip
-  summary: Accelerates attack recovery with a burst of haste.
+  title: 'Kjapt grep'
+  summary: 'Gir et kort hastverk så du slår raskere igjen.'
   rarity: UNCOMMON
   events:
   - MELEE_HIT
@@ -3196,8 +3196,8 @@ nimble_grip:
       actions:
       - grant_potion | FAST_DIGGING | 2 | 100
 nocturnal_hunt:
-  title: Nocturnal Hunt
-  summary: Increases combat damage dealt during nighttime.
+  title: 'Nattjakt'
+  summary: 'Gjør mer skade i kamp om natten.'
   rarity: EPIC
   events:
   - MOB_HIT
@@ -3226,8 +3226,8 @@ nocturnal_hunt:
       actions:
       - boost_damage | 45
 null_pulse:
-  title: Null Pulse
-  summary: Temporarily suppresses enemy guardian-summoning enchantments.
+  title: 'Nullpuls'
+  summary: 'Stopper fortryllelser som tilkaller voktere hos fienden en stund.'
   rarity: MYTHIC
   events:
   - DEFEND_HIT
@@ -3259,8 +3259,8 @@ null_pulse:
       - suppress_enchant | creeping_doom | 4 -> attacker
       - suppress_enchant | grave_call | 4 -> attacker
 ore_bounty:
-  title: Ore Bounty
-  summary: Doubles drops from natural ore veins.
+  title: 'Malmrikdom'
+  summary: 'Dobler det du får fra naturlige malmårer.'
   rarity: CELESTIAL
   events:
   - MOB_SLAY
@@ -3293,8 +3293,8 @@ ore_bounty:
       actions:
       - multiply_drops | 1
 ore_compactor:
-  title: Ore Compactor
-  summary: Compresses mined ore veins directly into refined storage blocks.
+  title: 'Malmpresse'
+  summary: 'Presser malmen du graver rett til blokker.'
   rarity: CELESTIAL
   events:
   - BLOCK_BREAK
@@ -3318,8 +3318,8 @@ ore_compactor:
       - place_block | LAPIS_BLOCK -> hit_block [when:{block.type} contains lapis_ore => allow]
       - place_block | DIAMOND_BLOCK -> hit_block [when:{block.type} contains diamond_ore => allow]
 outcast_bow:
-  title: Outcast Bow
-  summary: Boosts arrow damage against non-hostile targets.
+  title: 'Utstøtt bue'
+  summary: 'Pilene gjør mer skade på mål som ikke er fiendtlige.'
   rarity: UNCOMMON
   events:
   - RANGED_MOB_HIT
@@ -3357,8 +3357,8 @@ outcast_bow:
       actions:
       - boost_damage | [rand | 10..40] -> attacker
 pacifier:
-  title: Pacifier
-  summary: Deals bonus damage against passive and neutral creatures.
+  title: 'Fredsstifter'
+  summary: 'Gjør ekstra skade på fredelige og nøytrale skapninger.'
   rarity: UNCOMMON
   events:
   - MOB_HIT
@@ -3395,8 +3395,8 @@ pacifier:
       actions:
       - boost_damage | [rand | 10..40] -> attacker
 panic_scramble:
-  title: Panic Scramble
-  summary: Scrambles the attacker's hotbar when they hit you.
+  title: 'Panikk'
+  summary: 'Roter til hurtiglinja til angriperen når de treffer deg.'
   rarity: EPIC
   events:
   - MELEE_HIT
@@ -3419,8 +3419,8 @@ panic_scramble:
       actions:
       - scramble_hotbar -> defender
 parry_stance:
-  title: Parry Stance
-  summary: Reduces incoming melee damage and retaliates against the attacker.
+  title: 'Parade'
+  summary: 'Du tar mindre skade i nærkamp og slår tilbake.'
   rarity: EPIC
   events:
   - DEFEND_HIT
@@ -3447,8 +3447,8 @@ parry_stance:
       - absorb_damage | 50 -> defender
       - inflict_damage | [rand | 1..4] -> attacker
 phantom_cloak:
-  title: Phantom Cloak
-  summary: Renders you invisible when your health drops critically low.
+  title: 'Fantomkappe'
+  summary: 'Gjør deg usynlig når helsa er kritisk lav.'
   rarity: EPIC
   events:
   - DEFEND_HIT
@@ -3485,8 +3485,8 @@ phantom_cloak:
       actions:
       - grant_potion | INVISIBILITY | 2 | 120 -> defender
 pinning_shot:
-  title: Pinning Shot
-  summary: Slows and fatigues targets hit by your arrows.
+  title: 'Naglepil'
+  summary: 'Gjør mål du skyter trege og slitne.'
   rarity: RARE
   events:
   - RANGED_HIT
@@ -3520,8 +3520,8 @@ pinning_shot:
       - grant_potion | SLOW | 1 | 120 -> defender
       - grant_potion | SLOW_DIGGING | 1 | 120 -> defender
 plague_tip:
-  title: Plague Tip
-  summary: Infects bow targets with poison and wither.
+  title: 'Pestspiss'
+  summary: 'Gir gift og visnelse til det du skyter.'
   rarity: UNCOMMON
   events:
   - RANGED_MOB_HIT
@@ -3547,8 +3547,8 @@ plague_tip:
       actions:
       - grant_potion | POISON | 1 | 80 -> defender
 plate_mastery:
-  title: Plate Mastery
-  summary: Reduces damage received from enemy sword strikes.
+  title: 'Platemester'
+  summary: 'Du tar mindre skade fra fiender med sverd.'
   rarity: MYTHIC
   events:
   - DEFEND_HIT
@@ -3584,8 +3584,8 @@ plate_mastery:
       actions:
       - reduce_damage | 8 -> attacker
 predator_feast:
-  title: Predator Feast
-  summary: Restores hunger after slaying a hostile creature.
+  title: 'Rovdyrmåltid'
+  summary: 'Metter deg når du dreper et monster.'
   rarity: UNCOMMON
   events:
   - MOB_SLAY
@@ -3609,8 +3609,8 @@ predator_feast:
       actions:
       - restore_hunger | 1
 purity_edge:
-  title: Purity Edge
-  summary: Cleanses negative potion effects while fighting.
+  title: 'Ren egg'
+  summary: 'Fjerner negative effekter mens du slåss.'
   rarity: EPIC
   events:
   - MELEE_HIT
@@ -3666,8 +3666,8 @@ purity_edge:
       - clear_potion | WEAKNESS -> attacker
       - clear_potion | SLOW_DIGGING -> attacker
 pyre_sweep:
-  title: Pyre Sweep
-  summary: Ignites all nearby monsters during a melee strike.
+  title: 'Bålsveip'
+  summary: 'Setter fyr på alle monstre i nærheten når du slår.'
   rarity: MYTHIC
   events:
   - MELEE_HIT
@@ -3693,8 +3693,8 @@ pyre_sweep:
       - emit_particles | FALLING_LAVA | 5 | 0 -> area[range=6,filter=living]
       - ignite_target | 60 -> area[range=6,filter=living]
 quarry_rush:
-  title: Quarry Rush
-  summary: Grants a burst of speed while mining blocks.
+  title: 'Steinbruddsfart'
+  summary: 'Gir et kort fartsløft mens du graver.'
   rarity: RARE
   events:
   - INTERACT_RIGHT
@@ -3723,8 +3723,8 @@ quarry_rush:
       actions:
       - grant_potion | SPEED | 2 | 80
 quarry_souls:
-  title: Quarry Souls
-  summary: Occasionally harvests souls while mining blocks.
+  title: 'Steinbruddets sjeler'
+  summary: 'Samler av og til sjeler mens du graver.'
   rarity: CELESTIAL
   events:
   - BLOCK_BREAK
@@ -3750,8 +3750,8 @@ quarry_souls:
       - harvest_souls | 1
       - emit_particles | HEART | 1 | 0
 quarry_tempo:
-  title: Quarry Tempo
-  summary: Maintains continuous mining haste while holding the tool.
+  title: 'Steinbruddstempo'
+  summary: 'Du graver raskere så lenge du holder verktøyet.'
   rarity: CELESTIAL
   events:
   - HAND_PASSIVE
@@ -3776,8 +3776,8 @@ quarry_tempo:
       actions:
       - grant_potion | FAST_DIGGING | 2
 reaper_sweep:
-  title: Reaper Sweep
-  summary: Executes weak monsters surrounding your target.
+  title: 'Mannen med ljåen'
+  summary: 'Tar livet av svake monstre rundt målet.'
   rarity: MYTHIC
   events:
   - MOB_HIT
@@ -3815,8 +3815,8 @@ reaper_sweep:
       - emit_particles | SPELL_MOB | 5 | 0 -> area[range=4,filter=mobs]
       - execute_target | 1 -> area[range=4,filter=mobs]
 repulse_ward:
-  title: Repulse Ward
-  summary: Pushes nearby attackers back when taking hits.
+  title: 'Støtvern'
+  summary: 'Dytter angripere i nærheten bakover når du blir truffet.'
   rarity: COMMON
   events:
   - MELEE_HIT
@@ -3850,8 +3850,8 @@ repulse_ward:
       actions:
       - push_away | 3.0 -> defender
 ricochet_plate:
-  title: Ricochet Plate
-  summary: Cancels incoming projectile hits before they deal damage.
+  title: 'Rikosjett'
+  summary: 'Stopper prosjektiler før de gjør skade.'
   rarity: EPIC
   events:
   - DEFEND_PROJECTILE
@@ -3879,8 +3879,8 @@ ricochet_plate:
       actions:
       - cancel_event
 rime_shell:
-  title: Rime Shell
-  summary: Chills attackers with slowness when they strike your armor.
+  title: 'Rimskall'
+  summary: 'Gjør angripere trege når de slår rustningen din.'
   rarity: RARE
   events:
   - DEFEND_HIT
@@ -3904,8 +3904,8 @@ rime_shell:
       actions:
       - grant_potion | SLOW | 2 | 60 -> attacker
 root_sower:
-  title: Root Sower
-  summary: Plants carrots across nearby farmland automatically.
+  title: 'Rotsåer'
+  summary: 'Planter gulrøtter på dyrket jord rundt deg.'
   rarity: EPIC
   events:
   - INTERACT_RIGHT
@@ -3934,8 +3934,8 @@ root_sower:
       actions:
       - sow_seeds | 2 | CARROT
 rot_bane:
-  title: Rot Bane
-  summary: Deals bonus damage against undead zombies.
+  title: 'Råtnes bane'
+  summary: 'Gjør ekstra skade på zombier.'
   rarity: COMMON
   events:
   - MOB_HIT
@@ -3979,8 +3979,8 @@ rot_bane:
       actions:
       - boost_damage | [rand | 10..40] -> attacker
 savage_crit:
-  title: Savage Crit
-  summary: Amplifies the damage of critical melee strikes.
+  title: 'Vill kritisk'
+  summary: 'Kritiske slag gjør enda mer skade.'
   rarity: RARE
   events:
   - MOB_HIT
@@ -4010,8 +4010,8 @@ savage_crit:
       actions:
       - boost_damage | 20
 scholar_edge:
-  title: Scholar Edge
-  summary: Increases experience orbs dropped from mined blocks.
+  title: 'Lærd egg'
+  summary: 'Du får mer erfaring fra blokker du graver.'
   rarity: COMMON
   events:
   - BLOCK_BREAK
@@ -4056,8 +4056,8 @@ scholar_edge:
       actions:
       - set_xp_drop | [rand | 2..5] -> hit_block
 seam_breaker:
-  title: Seam Breaker
-  summary: Excavates connected veins of matching ore in a single swing.
+  title: 'Årebryter'
+  summary: 'Graver ut hele malmåren med ett slag.'
   rarity: RARE
   events:
   - BLOCK_BREAK
@@ -4080,8 +4080,8 @@ seam_breaker:
       actions:
       - break_block -> vein_area
 second_wind:
-  title: Second Wind
-  summary: Repairs a broken tool to half durability by consuming this enchantment.
+  title: 'Ny giv'
+  summary: 'Reparerer et ødelagt verktøy til halv styrke og bruker opp fortryllelsen.'
   rarity: CELESTIAL
   events:
   - TOOL_BREAK
@@ -4119,8 +4119,8 @@ second_wind:
       - strip_enchantment | second_wind
       - play_sound | ITEM_TOTEM_USE
 seed_cycle:
-  title: Seed Cycle
-  summary: Replants harvested crops using matching seeds from your inventory.
+  title: 'Frøkretsløp'
+  summary: 'Planter avlingen på nytt med frø du har med deg.'
   rarity: UNCOMMON
   events:
   - BLOCK_BREAK
@@ -4136,8 +4136,8 @@ seed_cycle:
       actions:
       - sow_seeds | 0 | {block.drop_type}
 self_mend:
-  title: Self Mend
-  summary: Restores tool or weapon durability while in use.
+  title: 'Selvreparasjon'
+  summary: 'Reparerer verktøyet eller våpenet mens du bruker det.'
   rarity: RARE
   events:
   - MOB_HIT
@@ -4199,8 +4199,8 @@ self_mend:
       actions:
       - mend_source_item | 1
 seraph_grace:
-  title: Seraph Grace
-  summary: Gradually mends your health after taking combat damage.
+  title: 'Serafens nåde'
+  summary: 'Heler deg litt etter litt når du har tatt skade i kamp.'
   rarity: EPIC
   events:
   - DEFEND_HIT
@@ -4234,8 +4234,8 @@ seraph_grace:
       actions:
       - restore_health | [rand | 1..4] -> defender
 shadow_dart:
-  title: Shadow Dart
-  summary: Obscures the vision of targets struck by arrows.
+  title: 'Skyggepil'
+  summary: 'Tar synet fra mål du treffer med pil.'
   rarity: RARE
   events:
   - MELEE_HIT
@@ -4258,8 +4258,8 @@ shadow_dart:
       actions:
       - grant_potion | BLINDNESS | 2 | 100 -> defender
 shaft_splinter:
-  title: Shaft Splinter
-  summary: Deflects arrows while wielding an axe.
+  title: 'Pilknuser'
+  summary: 'Slår unna piler mens du holder en øks.'
   rarity: EPIC
   events:
   - DEFEND_PROJECTILE
@@ -4303,8 +4303,8 @@ shaft_splinter:
       - cancel_event
       - play_sound | ENTITY_ITEM_BREAK | 2 -> defender
 sidestep:
-  title: Sidestep
-  summary: Grants a higher chance to evade attacks completely, especially while sneaking.
+  title: 'Sidesteg'
+  summary: 'Større sjanse for å unngå angrep helt, særlig når du sniker.'
   rarity: EPIC
   events:
   - DEFEND_HIT
@@ -4352,8 +4352,8 @@ sidestep:
       - cancel_event
       - play_sound | ENTITY_BAT_TAKEOFF | 0.7 -> defender
 skull_piercer:
-  title: Skull Piercer
-  summary: Doubles arrow damage when landing a headshot.
+  title: 'Hodeskudd'
+  summary: 'Dobler skaden når pilen treffer hodet.'
   rarity: EPIC
   events:
   - RANGED_HIT
@@ -4388,8 +4388,8 @@ skull_piercer:
       actions:
       - boost_damage | [rand | 50..150] -> defender
 sky_bolt:
-  title: Sky Bolt
-  summary: Calls down a bolt of lightning onto struck targets.
+  title: 'Himmellyn'
+  summary: 'Kaller ned et lyn på det du treffer.'
   rarity: COMMON
   events:
   - MELEE_HIT
@@ -4418,8 +4418,8 @@ sky_bolt:
       actions:
       - strike_lightning -> defender
 sky_dive:
-  title: Sky Dive
-  summary: Damages nearby monsters when taking fall damage.
+  title: 'Himmelstup'
+  summary: 'Skader monstre i nærheten når du tar fallskade.'
   rarity: EPIC
   events:
   - FALL_HURT
@@ -4442,8 +4442,8 @@ sky_dive:
       actions:
       - inflict_damage | 5 -> area[range=8,filter=mobs]
 sky_eject:
-  title: Sky Eject
-  summary: Launches you upward out of danger when critically injured.
+  title: 'Nødutgang'
+  summary: 'Skyter deg opp og ut av fare når du er hardt skadet.'
   rarity: RARE
   events:
   - DEFEND_HIT
@@ -4473,8 +4473,8 @@ sky_eject:
       actions:
       - propel_entity | UP | 30 -> defender
 sky_stride:
-  title: Sky Stride
-  summary: Grants sustained flight while wearing enchanted boots.
+  title: 'Himmelgang'
+  summary: 'Lar deg fly mens du har på støvlene.'
   rarity: MYTHIC
   events:
   - ARMOR_PASSIVE
@@ -4487,8 +4487,8 @@ sky_stride:
       actions:
       - enable_flight
 sky_toss:
-  title: Sky Toss
-  summary: Launches struck targets high into the air.
+  title: 'Himmelkast'
+  summary: 'Kaster målet høyt til værs.'
   rarity: MYTHIC
   events:
   - DEFEND_HIT
@@ -4527,8 +4527,8 @@ sky_toss:
       actions:
       - propel_entity | UP | 10 -> attacker
 snap_reel:
-  title: Snap Reel
-  summary: Reels in fishing catches the moment a bite occurs.
+  title: 'Kjapp snelle'
+  summary: 'Sveiver inn fisken i det øyeblikket den biter.'
   rarity: EPIC
   events:
   - FISH_BITE
@@ -4556,8 +4556,8 @@ snap_reel:
       actions:
       - instant_reel
 soul_quarry:
-  title: Soul Quarry
-  summary: Spends item souls to double drops from mined ores.
+  title: 'Sjelegruve'
+  summary: 'Bruker sjeler i gjenstanden til å doble det du får fra malm.'
   rarity: CELESTIAL
   events:
   - BLOCK_BREAK
@@ -4610,8 +4610,8 @@ soul_quarry:
       - multiply_drops | 1
       - consume_souls | 5
 soul_reaver:
-  title: Soul Reaver
-  summary: Harvests souls into your weapon upon slaying players.
+  title: 'Sjelerøver'
+  summary: 'Samler sjeler i våpenet når du dreper spillere.'
   rarity: CELESTIAL
   events:
   - PLAYER_SLAY
@@ -4637,8 +4637,8 @@ soul_reaver:
       - harvest_souls | 1
       - emit_particles | HEART | 1 | 0
 soul_shroud:
-  title: Soul Shroud
-  summary: Spends item souls to blind foes and double your damage.
+  title: 'Sjeleslør'
+  summary: 'Bruker sjeler til å blinde fiender og doble skaden din.'
   rarity: CELESTIAL
   events:
   - MELEE_HIT
@@ -4682,8 +4682,8 @@ soul_shroud:
       - grant_potion | BLINDNESS | 3 | 80 -> defender
       - emit_particles | FLASH | 4 | 0 -> defender
 soul_siphon:
-  title: Soul Siphon
-  summary: Drains health from your target and transfers it to you.
+  title: 'Sjelesuger'
+  summary: 'Tapper helse fra målet og gir den til deg.'
   rarity: MYTHIC
   events:
   - MELEE_HIT
@@ -4717,8 +4717,8 @@ soul_siphon:
       actions:
       - drain_health | [rand | 1..5] -> attacker
 soul_thruster:
-  title: Soul Thruster
-  summary: Spends item souls while gliding for a burst of speed.
+  title: 'Sjelemotor'
+  summary: 'Bruker sjeler til et fartsløft mens du glir.'
   rarity: CELESTIAL
   events:
   - GLIDE_START
@@ -4750,8 +4750,8 @@ soul_thruster:
       - consume_souls | 10
       - grant_potion | SPEED | 5 | 60
 spear_thrust:
-  title: Spear Thrust
-  summary: Increases close-range melee damage with a trident.
+  title: 'Spydstøt'
+  summary: 'Treforken gjør mer skade i nærkamp.'
   rarity: MYTHIC
   events:
   - MELEE_HIT
@@ -4775,8 +4775,8 @@ spear_thrust:
       actions:
       - boost_damage | 30
 splinter_shot:
-  title: Splinter Shot
-  summary: Damages the target's armor durability when hit by arrows.
+  title: 'Splintpil'
+  summary: 'Sliter på rustningen til målet når pilen treffer.'
   rarity: EPIC
   events:
   - MELEE_HIT
@@ -4804,8 +4804,8 @@ splinter_shot:
       actions:
       - mend_armor | -2 -> defender
 stalker_draw:
-  title: Stalker Draw
-  summary: Increases arrow damage against passive creatures.
+  title: 'Snikskytter'
+  summary: 'Pilene gjør mer skade på fredelige skapninger.'
   rarity: UNCOMMON
   events:
   - RANGED_MOB_HIT
@@ -4843,8 +4843,8 @@ stalker_draw:
       actions:
       - boost_damage | [rand | 10..40] -> attacker
 starve_hex:
-  title: Starve Hex
-  summary: Drains the target's stamina with hunger on hit.
+  title: 'Sulthex'
+  summary: 'Gjør målet sultent når du treffer.'
   rarity: UNCOMMON
   events:
   - MELEE_HIT
@@ -4873,8 +4873,8 @@ starve_hex:
       actions:
       - grant_potion | HUNGER | 1 | 120 -> defender
 static_shock:
-  title: Static Shock
-  summary: Strikes attackers with lightning and immobilizing slowness.
+  title: 'Statisk støt'
+  summary: 'Slår angripere med lyn og gjør dem svært trege.'
   rarity: RARE
   events:
   - MELEE_HIT
@@ -4916,8 +4916,8 @@ static_shock:
       - grant_potion | SLOW | 1 | 100 -> defender
       - grant_potion | SLOW_DIGGING | 1 | 100 -> defender
 storm_caller:
-  title: Storm Caller
-  summary: Strikes nearby enemies with lightning during melee.
+  title: 'Stormkaller'
+  summary: 'Slår fiender i nærheten med lyn i nærkamp.'
   rarity: MYTHIC
   events:
   - MELEE_HIT
@@ -4940,8 +4940,8 @@ storm_caller:
       actions:
       - strike_lightning -> area[range=7,filter=living]
 submerged_fury:
-  title: Submerged Fury
-  summary: Doubles melee damage while fighting underwater.
+  title: 'Undervannsraseri'
+  summary: 'Dobler skaden når du slåss under vann.'
   rarity: MYTHIC
   events:
   - MELEE_HIT
@@ -4978,8 +4978,8 @@ submerged_fury:
       actions:
       - double_damage
 swift_swing:
-  title: Swift Swing
-  summary: Grants a burst of mining haste after breaking blocks.
+  title: 'Raske slag'
+  summary: 'Gir et kort hastverk etter at du har knust blokker.'
   rarity: COMMON
   events:
   - BLOCK_BREAK
@@ -5004,8 +5004,8 @@ swift_swing:
       actions:
       - grant_potion | FAST_DIGGING | 2 | 80
 tempered_plate:
-  title: Tempered Plate
-  summary: Repairs your armor durability while taking combat hits.
+  title: 'Herdet plate'
+  summary: 'Reparerer rustningen mens du tar imot slag.'
   rarity: MYTHIC
   events:
   - DEFEND_HIT
@@ -5028,8 +5028,8 @@ tempered_plate:
       actions:
       - mend_held_item | 2 -> defender
 tempest_chain:
-  title: Tempest Chain
-  summary: Calls lightning upon every third consecutive combo strike.
+  title: 'Lynkjede'
+  summary: 'Kaller ned lyn på hvert tredje slag på rad.'
   rarity: MYTHIC
   events:
   - MOB_HIT
@@ -5062,8 +5062,8 @@ tempest_chain:
       - strike_lightning -> defender
       - reset_combo -> attacker
 thorn_mirror:
-  title: Thorn Mirror
-  summary: Reflects a portion of incoming damage back at the attacker.
+  title: 'Tornespeil'
+  summary: 'Sender en del av skaden tilbake til angriperen.'
   rarity: UNCOMMON
   events:
   - DEFEND_HIT
@@ -5107,8 +5107,8 @@ thorn_mirror:
       - inflict_damage | {event.damage} -> attacker
       - thorn_burst -> defender
 tide_caller:
-  title: Tide Caller
-  summary: Boosts melee damage dealt while wielding a trident.
+  title: 'Tidevannskaller'
+  summary: 'Treforken gjør mer skade i nærkamp.'
   rarity: RARE
   events:
   - RANGED_HIT
@@ -5145,8 +5145,8 @@ tide_caller:
       actions:
       - boost_damage | [rand | 50..150] -> defender
 timeless_tool:
-  title: Timeless Tool
-  summary: Keeps your tool fully repaired while working.
+  title: 'Tidløst verktøy'
+  summary: 'Holder verktøyet helt mens du jobber.'
   rarity: MYTHIC
   events:
   - MELEE_HIT
@@ -5163,8 +5163,8 @@ timeless_tool:
       actions:
       - restore_durability -> attacker
 titan_hide:
-  title: Titan Hide
-  summary: Absorbs a flat amount of damage from incoming hits.
+  title: 'Titanhud'
+  summary: 'Fjerner en fast mengde skade fra hvert treff.'
   rarity: MYTHIC
   events:
   - DEFEND_HIT
@@ -5203,8 +5203,8 @@ titan_hide:
       actions:
       - absorb_damage | 60 -> defender
 toxic_carapace:
-  title: Toxic Carapace
-  summary: Poisons attackers who strike your armor.
+  title: 'Giftskall'
+  summary: 'Forgifter dem som slår rustningen din.'
   rarity: RARE
   events:
   - DEFEND_HIT
@@ -5234,8 +5234,8 @@ toxic_carapace:
       actions:
       - grant_potion | POISON | 1 | 120 -> attacker
 tremor_plate:
-  title: Tremor Plate
-  summary: Knocks attackers backward when they strike your chestplate.
+  title: 'Skjelvplate'
+  summary: 'Dytter angripere bakover når de treffer brystplaten.'
   rarity: RARE
   events:
   - DEFEND_HIT
@@ -5279,8 +5279,8 @@ tremor_plate:
       actions:
       - push_away | 2.5 -> attacker
 trident_pin:
-  title: Trident Pin
-  summary: Doubles trident damage on a direct headshot.
+  title: 'Treforkens nagle'
+  summary: 'Dobler treforkskaden når du treffer hodet.'
   rarity: MYTHIC
   events:
   - RANGED_HIT
@@ -5324,8 +5324,8 @@ trident_pin:
       actions:
       - boost_damage | 100 -> attacker
 trophy_claim:
-  title: Trophy Claim
-  summary: Grants a chance to claim a fallen player's skull.
+  title: 'Trofé'
+  summary: 'Kan gi deg hodet til en spiller du har slått.'
   rarity: COMMON
   events:
   - PLAYER_SLAY
@@ -5349,8 +5349,8 @@ trophy_claim:
       actions:
       - drop_trophy_head -> defender
 tuber_sower:
-  title: Tuber Sower
-  summary: Plants potatoes across nearby farmland automatically.
+  title: 'Potetsåer'
+  summary: 'Planter poteter på dyrket jord rundt deg.'
   rarity: EPIC
   events:
   - INTERACT_RIGHT
@@ -5379,8 +5379,8 @@ tuber_sower:
       actions:
       - sow_seeds | 1 | POTATO
 twin_slash:
-  title: Twin Slash
-  summary: Echoes your melee hit a second time.
+  title: 'Tvillinghugg'
+  summary: 'Slaget ditt treffer en gang til.'
   rarity: MYTHIC
   events:
   - MELEE_HIT
@@ -5410,8 +5410,8 @@ twin_slash:
       - inflict_damage | {event.damage} -> defender
       - crimson_burst -> defender
 unyielding_plate:
-  title: Unyielding Plate
-  summary: Prevents your armor from losing durability on hit.
+  title: 'Ubøyelig plate'
+  summary: 'Rustningen blir ikke slitt når du blir truffet.'
   rarity: CELESTIAL
   events:
   - DEFEND_HIT
@@ -5440,8 +5440,8 @@ unyielding_plate:
       actions:
       - mend_armor | 10 -> defender
 updraft:
-  title: Updraft
-  summary: Propels you upward when right-clicking with a firework.
+  title: 'Oppdrift'
+  summary: 'Skyter deg oppover når du høyreklikker med en fyrverkerirakett.'
   rarity: MYTHIC
   events:
   - INTERACT_RIGHT
@@ -5467,8 +5467,8 @@ updraft:
       - propel_entity | UP | 10
       - emit_particles | CLOUD | 20 | 2
 vault_retreat:
-  title: Vault Retreat
-  summary: Propels you away from attackers and grants regeneration.
+  title: 'Retrett'
+  summary: 'Skyver deg bort fra angripere og gir regenerering.'
   rarity: EPIC
   events:
   - MELEE_HIT
@@ -5501,8 +5501,8 @@ vault_retreat:
       - push_away | 6.5 -> defender
       - grant_potion | REGENERATION | 1 | 40 -> attacker
 vault_step:
-  title: Vault Step
-  summary: Grants a continuous jump boost while wearing enchanted boots.
+  title: 'Spenst'
+  summary: 'Du hopper høyere mens du har på støvlene.'
   rarity: RARE
   events:
   - ARMOR_PASSIVE
@@ -5525,8 +5525,8 @@ vault_step:
       actions:
       - grant_potion | JUMP | 2
 venom_line:
-  title: Venom Line
-  summary: Poisons targets snared by your fishing hook.
+  title: 'Giftsnøre'
+  summary: 'Forgifter det du får på kroken.'
   rarity: RARE
   events:
   - ROD_SNARE
@@ -5549,8 +5549,8 @@ venom_line:
       actions:
       - grant_potion | POISON | 1 | 80 -> defender
 vertigo_strike:
-  title: Vertigo Strike
-  summary: Disorients targets with nausea upon melee impact.
+  title: 'Svimmelslag'
+  summary: 'Gjør målet kvalmt når du treffer.'
   rarity: EPIC
   events:
   - MELEE_HIT
@@ -5578,8 +5578,8 @@ vertigo_strike:
       actions:
       - grant_potion | CONFUSION | 3 | 60 -> defender
 victor_feast:
-  title: Victor Feast
-  summary: Restores hunger after defeating an enemy player.
+  title: 'Seiersmåltid'
+  summary: 'Metter deg når du har slått en spiller.'
   rarity: RARE
   events:
   - BLOCK_BREAK
@@ -5602,8 +5602,8 @@ victor_feast:
       actions:
       - restore_hunger | 3
 viper_edge:
-  title: Viper Edge
-  summary: Coats your weapon in venom that poisons struck foes.
+  title: 'Hoggormegg'
+  summary: 'Dekker våpenet med gift som forgifter dem du treffer.'
   rarity: RARE
   events:
   - MELEE_HIT
@@ -5628,8 +5628,8 @@ viper_edge:
       actions:
       - grant_potion | POISON | 1 | 80 -> defender
 vital_shot:
-  title: Vital Shot
-  summary: Multiplies projectile damage when landing a headshot.
+  title: 'Vitalt skudd'
+  summary: 'Prosjektiler gjør mye mer skade når de treffer hodet.'
   rarity: EPIC
   events:
   - RANGED_HIT
@@ -5673,8 +5673,8 @@ vital_shot:
       actions:
       - boost_damage | 100 -> attacker
 vital_stride:
-  title: Vital Stride
-  summary: Passively restores hunger while moving and fighting.
+  title: 'Livskraftig gange'
+  summary: 'Metter deg sakte mens du beveger deg og slåss.'
   rarity: EPIC
   events:
   - PULSE
@@ -5697,8 +5697,8 @@ vital_stride:
       actions:
       - restore_hunger | 1
 vital_surge:
-  title: Vital Surge
-  summary: Increases maximum health while wearing the armor piece.
+  title: 'Livsbølge'
+  summary: 'Gir deg mer helse mens du har på rustningen.'
   rarity: MYTHIC
   events:
   - ARMOR_PASSIVE
@@ -5721,8 +5721,8 @@ vital_surge:
       actions:
       - grant_potion | HEALTH_BOOST | 2
 void_bane:
-  title: Void Bane
-  summary: Deals bonus damage against Endermen and Ender Dragons.
+  title: 'Tomrommets bane'
+  summary: 'Gjør ekstra skade på endermenn og enderdrager.'
   rarity: RARE
   events:
   - MOB_HIT
@@ -5766,8 +5766,8 @@ void_bane:
       actions:
       - boost_damage | [rand | 10..40] -> attacker
 void_grip:
-  title: Void Grip
-  summary: Transfers mined block drops directly into your inventory.
+  title: 'Tomromsgrep'
+  summary: 'Legger det du graver rett i ryggsekken.'
   rarity: UNCOMMON
   events:
   - BLOCK_BREAK
@@ -5795,8 +5795,8 @@ void_grip:
       actions:
       - magnetize_drops -> hit_block
 void_prowess:
-  title: Void Prowess
-  summary: Increases combat damage while fighting in the End.
+  title: 'Tomrommets mester'
+  summary: 'Gjør mer skade når du slåss i End.'
   rarity: EPIC
   events:
   - MOB_HIT
@@ -5825,8 +5825,8 @@ void_prowess:
       actions:
       - boost_damage | 50
 void_step:
-  title: Void Step
-  summary: Blinks behind your attacker when taking combat damage.
+  title: 'Tomromssteg'
+  summary: 'Flytter deg bak angriperen når du tar skade i kamp.'
   rarity: RARE
   events:
   - DEFEND_HIT
@@ -5875,8 +5875,8 @@ void_step:
       actions:
       - blink_behind -> defender
 wave_stride:
-  title: Wave Stride
-  summary: Allows walking across water surfaces.
+  title: 'Bølgegang'
+  summary: 'Lar deg gå på vannet.'
   rarity: MYTHIC
   events:
   - ARMOR_PASSIVE
@@ -5889,8 +5889,8 @@ wave_stride:
       actions:
       - walk_on_water
 web_bane:
-  title: Web Bane
-  summary: Deals bonus damage against spiders.
+  title: 'Spindelvevets bane'
+  summary: 'Gjør ekstra skade på edderkopper.'
   rarity: RARE
   events:
   - MOB_HIT
@@ -5920,8 +5920,8 @@ web_bane:
       actions:
       - boost_damage | [rand | 10..40] -> attacker
 whiplash_line:
-  title: Whiplash Line
-  summary: Yanks hooked entities sharply toward your position.
+  title: 'Piskesnøre'
+  summary: 'Rykker det du har på kroken mot deg.'
   rarity: RARE
   events:
   - FISH_CATCH
@@ -5950,8 +5950,8 @@ whiplash_line:
       actions:
       - draw_closer | 2 -> defender
 wide_sweep:
-  title: Wide Sweep
-  summary: Strikes surrounding monsters within a wide melee arc.
+  title: 'Bredt sveip'
+  summary: 'Treffer monstre rundt deg i en vid bue.'
   rarity: EPIC
   events:
   - MOB_HIT
@@ -5995,8 +5995,8 @@ wide_sweep:
       actions:
       - inflict_damage | [rand | 2..3] -> area[range=7,filter=mobs]
 wildfire_ring:
-  title: Wildfire Ring
-  summary: Ignites and damages all nearby enemies in combat.
+  title: 'Villbrann'
+  summary: 'Setter fyr på og skader alle fiender i nærheten.'
   rarity: EPIC
   events:
   - MOB_HIT
@@ -6022,8 +6022,8 @@ wildfire_ring:
       - emit_particles | FALLING_LAVA | 5 | 0 -> area[range=6,filter=mobs]
       - ignite_target | 60 -> area[range=6,filter=mobs]
 wind_leap:
-  title: Wind Leap
-  summary: Boosts you skyward while gliding with an elytra.
+  title: 'Vindsprang'
+  summary: 'Løfter deg oppover mens du glir med elytra.'
   rarity: MYTHIC
   events:
   - INTERACT_RIGHT
@@ -6052,8 +6052,8 @@ wind_leap:
       actions:
       - propel_entity | UP | 16
 wisdom_harvest:
-  title: Wisdom Harvest
-  summary: Boosts experience dropped by slain creatures.
+  title: 'Visdomshøst'
+  summary: 'Skapninger du dreper gir mer erfaring.'
   rarity: MYTHIC
   events:
   - MOB_SLAY
@@ -6081,8 +6081,8 @@ wisdom_harvest:
       actions:
       - set_xp_drop | [calc | {event.xp} * (1.0 + 0.25 * {enchant.tier})] -> defender
 wrist_lock:
-  title: Wrist Lock
-  summary: Forces the target's held weapon into their inventory.
+  title: 'Håndleddslås'
+  summary: 'Tvinger våpenet til målet inn i ryggsekken deres.'
   rarity: CELESTIAL
   events:
   - RANGED_HIT
@@ -6101,8 +6101,8 @@ wrist_lock:
       actions:
       - disarm_hand -> defender
 zero_knockback:
-  title: Zero Knockback
-  summary: Prevents your attacks from knocking the target away.
+  title: 'Uten dytt'
+  summary: 'Angrepene dine dytter ikke målet bort.'
   rarity: RARE
   events:
   - MOB_HIT

@@ -162,7 +162,7 @@ public final class CustomEnchants extends JavaPlugin {
     public void message(CommandSender target, String key) {
         target.sendMessage(
                 Text.color(
-                        settings.messages().getOrDefault("prefix", "&d[CustomEnchants] &r")
+                        settings.messages().getOrDefault("prefix", "&b&lCoreCraft &8» &f")
                                 + settings.messages().getOrDefault(key, key)));
     }
 

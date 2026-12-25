@@ -2,7 +2,7 @@ general:
   base-slots: 9
   max-slots: 20
   break-on-failure: false
-  excluded-worlds: []
+  excluded-worlds: [spawn] # CoreCraft: ingen fortryllelser i den trygge spawn-byen
 
 limits:
   max-blocks: 256
@@ -56,32 +56,32 @@ presets:
 
 rarities:
   COMMON:
-    label: Common
+    label: Vanlig
     color: '&7'
     cost: 400
     currency: XP
   UNCOMMON:
-    label: Uncommon
+    label: Uvanlig
     color: '&a'
     cost: 800
     currency: XP
   RARE:
-    label: Rare
+    label: Sjelden
     color: '&b'
     cost: 1600
     currency: XP
   EPIC:
-    label: Epic
+    label: Episk
     color: '&e'
     cost: 3200
     currency: XP
   MYTHIC:
-    label: Mythic
+    label: Mytisk
     color: '&6'
     cost: 6400
     currency: XP
   CELESTIAL:
-    label: Celestial
+    label: Himmelsk
     color: '&d'
     cost: 12800
     currency: XP

@@ -19,6 +19,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
 
@@ -54,7 +55,25 @@ public final class EnchantCommand implements TabExecutor {
                     "reload",
                     "effects",
                     "diagnostics");
+    private static final Map<String, String> NORWEGIAN =
+            Map.ofEntries(
+                    Map.entry("hjelp", "help"),
+                    Map.entry("liste", "enchants"),
+                    Map.entry("butikk", "shop"),
+                    Map.entry("gjenvinn", "tinkerer"),
+                    Map.entry("kombiner", "alchemist"),
+                    Map.entry("sett", "sets"),
+                    Map.entry("navn", "rename"),
+                    Map.entry("sjeler", "withdraw"),
+                    Map.entry("oppdater", "refresh"),
+                    Map.entry("sjekk", "inspect"));
     private final CustomEnchants plugin;
+
+    private static String shown(String command) {
+        for (var entry : NORWEGIAN.entrySet())
+            if (entry.getValue().equals(command)) return entry.getKey();
+        return command;
+    }
 
     public EnchantCommand(CustomEnchants plugin) {
         this.plugin = plugin;
@@ -63,15 +82,16 @@ public final class EnchantCommand implements TabExecutor {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         String action = args.length == 0 ? "help" : args[0].toLowerCase(Locale.ROOT);
+        action = NORWEGIAN.getOrDefault(action, action);
         try {
             if (!COMMANDS.contains(action))
-                throw new IllegalArgumentException("Unknown command. Use /ce help.");
+                throw new IllegalArgumentException("Ukjent kommando. Skriv /ce hjelp.");
             if (!sender.hasPermission("customenchants." + action))
                 throw new IllegalArgumentException(
-                        "You do not have permission to use this command.");
+                        "Du har ikke tilgang til denne kommandoen.");
             switch (action) {
                 case "help" -> {
-                    sender.sendMessage(Text.color("&dCustomEnchants &7by Lino"));
+                    sender.sendMessage(Text.color("&b&lFortryllelser &8» &fkommandoer"));
                     for (String entry : COMMANDS)
                         if (sender.hasPermission("customenchants." + entry))
                             sender.sendMessage(Text.color("&e/ce " + usage(entry)));
@@ -87,7 +107,7 @@ public final class EnchantCommand implements TabExecutor {
                                 e.name()
                                         + " | "
                                         + e.group()
-                                        + " | max tier "
+                                        + " | høyeste nivå "
                                         + e.maxLevel()
                                         + " | "
                                         + e.description());
@@ -192,10 +212,10 @@ public final class EnchantCommand implements TabExecutor {
                     ItemStack item = held(player);
                     int amount = Numbers.integer(args[1], 1, 1000000);
                     if (plugin.items().number(item, "souls") < amount)
-                        throw new IllegalArgumentException("The item does not have enough souls.");
+                        throw new IllegalArgumentException("Gjenstanden har ikke nok sjeler.");
                     ItemStack gem = plugin.specialItems().create("soul_crystal", amount, "");
                     if (!Inventories.fits(player, List.of(gem)))
-                        throw new IllegalArgumentException("There is not enough inventory space.");
+                        throw new IllegalArgumentException("Du har ikke plass i ryggsekken.");
                     plugin.items().increment(item, "souls", -amount);
                     player.getInventory().addItem(gem);
                     plugin.message(sender, "souls-withdrawn");
@@ -214,11 +234,16 @@ public final class EnchantCommand implements TabExecutor {
                 }
                 case "inspect" -> {
                     ItemStack item = held(player(sender));
-                    sender.sendMessage("Enchantments: " + plugin.items().enchants(item));
+                    sender.sendMessage("Fortryllelser: "
+                                    + String.join(
+                                            ", ",
+                                            plugin.items().enchants(item).entrySet().stream()
+                                                    .map(e -> plugin.enchants().definition(e.getKey()).name() + " " + Text.roman(e.getValue()))
+                                                    .toList()));
                     sender.sendMessage(
-                            "Slots: "
+                            "Plasser: "
                                     + plugin.items().slots(item)
-                                    + " | Souls: "
+                                    + " | Sjeler: "
                                     + plugin.items().number(item, "souls"));
                 }
                 case "open" -> {
@@ -256,48 +281,48 @@ public final class EnchantCommand implements TabExecutor {
         } catch (IllegalArgumentException error) {
             sender.sendMessage(Text.color("&c" + error.getMessage()));
         } catch (Exception error) {
-            sender.sendMessage(Text.color("&cThe operation failed: " + error.getMessage()));
+            sender.sendMessage(Text.color("&cDet gikk ikke: " + error.getMessage()));
             plugin.getLogger().warning(action + " failed: " + error.getMessage());
         }
         return true;
     }
 
     public static String usage(String command) {
-        return command
+        return shown(command)
                 + switch (command) {
-                    case "info", "editor", "remove" -> " <enchantment>";
-                    case "enchant" -> " <enchantment> <tier>";
-                    case "givebook" -> " <player> <enchantment> <tier> [success] [destroy] [amount]";
-                    case "random" -> " <player> <rarity> [amount]";
-                    case "giveitem" -> " <player> <type> [amount] [value] [rarity]";
-                    case "giveset", "giveweapon", "givekit", "resetkit" -> " <player> <id>";
+                    case "info", "editor", "remove" -> " <fortryllelse>";
+                    case "enchant" -> " <fortryllelse> <nivå>";
+                    case "givebook" -> " <spiller> <fortryllelse> <nivå> [sjanse] [ødelegg] [antall]";
+                    case "random" -> " <spiller> <sjeldenhet> [antall]";
+                    case "giveitem" -> " <spiller> <type> [antall] [verdi] [sjeldenhet]";
+                    case "giveset", "giveweapon", "givekit", "resetkit" -> " <spiller> <id>";
                     case "kit" -> " <id>";
-                    case "rename" -> " <name>";
-                    case "setsouls", "withdraw" -> " <amount>";
-                    case "open" -> " <player> <menu>";
+                    case "rename" -> " <navn>";
+                    case "setsouls", "withdraw" -> " <antall>";
+                    case "open" -> " <spiller> <meny>";
                     default -> "";
                 };
     }
 
     private static void require(String[] args, int length, String command) {
         if (args.length < length)
-            throw new IllegalArgumentException("Usage: /ce " + usage(command));
+            throw new IllegalArgumentException("Bruk: /ce " + usage(command));
     }
 
     private static Player player(CommandSender sender) {
         if (sender instanceof Player player) return player;
-        throw new IllegalArgumentException("This command must be used by a player.");
+        throw new IllegalArgumentException("Bare spillere kan bruke denne.");
     }
 
     private static Player online(String name) {
         Player player = Bukkit.getPlayerExact(name);
-        if (player == null) throw new IllegalArgumentException("That player is not online.");
+        if (player == null) throw new IllegalArgumentException("Spilleren er ikke pålogget.");
         return player;
     }
 
     private static ItemStack held(Player player) {
         ItemStack item = player.getInventory().getItemInMainHand();
-        if (ItemData.empty(item)) throw new IllegalArgumentException("Hold an equipment item.");
+        if (ItemData.empty(item)) throw new IllegalArgumentException("Hold utstyret i hånden.");
         return item;
     }
 
@@ -309,9 +334,11 @@ public final class EnchantCommand implements TabExecutor {
             options.addAll(
                     COMMANDS.stream()
                             .filter(name -> sender.hasPermission("customenchants." + name))
+                            .map(EnchantCommand::shown)
                             .toList());
-        else if (args.length >= 2 && sender.hasPermission("customenchants." + args[0])) {
-            String action = args[0];
+        else if (args.length >= 2 && sender.hasPermission(
+                        "customenchants." + NORWEGIAN.getOrDefault(args[0], args[0]))) {
+            String action = NORWEGIAN.getOrDefault(args[0], args[0]);
             if (args.length == 2) {
                 if (Set.of("info", "editor", "enchant", "remove").contains(action))
                     options.addAll(plugin.settings().enchants().keySet());

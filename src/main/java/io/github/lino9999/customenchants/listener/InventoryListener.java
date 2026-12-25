@@ -41,10 +41,10 @@ public final class InventoryListener implements Listener {
                 ItemStack base = anvil.getItem(0), book = anvil.getItem(1);
                 if (ItemData.empty(base) || ItemData.empty(book) || player.getLevel() < 3)
                     throw new IllegalArgumentException(
-                            "You need equipment, a book and 3 experience levels.");
+                            "Du trenger utstyr, en bok og 3 erfaringsnivåer.");
                 if (!player.hasPermission("customenchants.apply"))
                     throw new IllegalArgumentException(
-                            "You do not have permission to apply enchantments.");
+                            "Du har ikke tilgang til å bruke fortryllelser.");
                 ItemStack result;
                 boolean enchantmentBook = plugin.items().text(book, "kind").equals("book");
                 if (enchantmentBook) result = plugin.specialItems().apply(player, book, base);
@@ -58,7 +58,7 @@ public final class InventoryListener implements Listener {
                                         player, base, entry.getKey(), entry.getValue());
                         org.bukkit.Bukkit.getPluginManager().callEvent(apply);
                         if (apply.isCancelled())
-                            throw new IllegalArgumentException("Application was cancelled.");
+                            throw new IllegalArgumentException("Fortryllelsen ble avbrutt.");
                     }
                 }
                 if (result == null) return;
@@ -138,7 +138,7 @@ public final class InventoryListener implements Listener {
                 || base.getType() != second.getType()
                 || base.getAmount() != 1
                 || second.getAmount() != 1)
-            throw new IllegalArgumentException("Combine two single items of the same material.");
+            throw new IllegalArgumentException("Slå sammen to enkeltgjenstander av samme type.");
         ItemStack result = ItemData.empty(vanilla) ? base.clone() : vanilla.clone();
         plugin.items().enchants(result, plugin.items().enchants(base));
         for (var entry : plugin.items().enchants(second).entrySet()) {

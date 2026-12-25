@@ -66,14 +66,17 @@ public final class SpecialItems {
         meta.setDisplayName(Text.color("&d" + title(type)));
         meta.setLore(
                 List.of(
-                        Text.color("&7Value: " + value),
-                        Text.color("&7Rarity: " + (group.isEmpty() ? "Any" : group)),
+                        Text.color("&fVerdi: " + value),
+                        Text.color("&fSjeldenhet: "
+                                        + (group.isEmpty()
+                                                ? "alle"
+                                                : plugin.settings().groups().get(group).name())),
                         Text.color(
                                 type.equals("sealed_dust")
                                                 || type.equals("inert_ash")
                                                 || type.equals("mystery_tome")
-                                        ? "&eRight-click to open."
-                                        : "&eDrag onto an item to apply.")));
+                                        ? "&eHøyreklikk for å åpne."
+                                        : "&eDra den over en gjenstand for å bruke den.")));
         item.setItemMeta(meta);
         return item;
     }
@@ -101,7 +104,7 @@ public final class SpecialItems {
             }
         }
         if (!Inventories.fits(player, List.of(reward)))
-            throw new IllegalArgumentException("There is not enough inventory space.");
+            throw new IllegalArgumentException("Du har ikke plass i ryggsekken.");
         item.setAmount(item.getAmount() - 1);
         if (item.getAmount() <= 0) player.getInventory().setItemInMainHand(null);
         player.getInventory().addItem(reward);
@@ -113,13 +116,13 @@ public final class SpecialItems {
         String kind = plugin.items().text(cursor, "kind");
         if (kind.isEmpty()) return null;
         if (ItemData.empty(original) || original.getAmount() != 1)
-            throw new IllegalArgumentException("Select one equipment item or tome.");
+            throw new IllegalArgumentException("Velg ett utstyr eller én bok.");
         ItemStack target = original.clone();
         ItemData data = plugin.items();
         int value = data.number(cursor, "value");
         if (kind.equals("book")) {
             if (!player.hasPermission("customenchants.apply"))
-                throw new IllegalArgumentException("You do not have permission to apply tomes.");
+                throw new IllegalArgumentException("Du har ikke tilgang til å bruke fortryllelsesbøker.");
             String id = data.text(cursor, "book_enchant");
             int level = data.number(cursor, "book_level");
             String problem =
@@ -127,7 +130,7 @@ public final class SpecialItems {
             if (problem != null) throw new IllegalArgumentException(problem);
             if (Numbers.roll(data.number(cursor, "success"))) {
                 if (!plugin.enchants().apply(player, target, id, level))
-                    throw new IllegalArgumentException("Application was cancelled.");
+                    throw new IllegalArgumentException("Fortryllelsen ble avbrutt.");
                 plugin.message(player, "book-success");
             } else {
                 if (data.number(target, "aegis_scroll") > 0) data.number(target, "aegis_scroll", 0);
@@ -140,17 +143,17 @@ public final class SpecialItems {
             return target;
         }
         if (!player.hasPermission("customenchants.items"))
-            throw new IllegalArgumentException("You do not have permission to use special items.");
+            throw new IllegalArgumentException("Du har ikke tilgang til å bruke slike gjenstander.");
         if (kind.equals("arcane_dust") || kind.equals("rate_crystal")) {
             if (!data.text(target, "kind").equals("book"))
-                throw new IllegalArgumentException("This item requires an enchantment tome.");
+                throw new IllegalArgumentException("Denne må brukes på en fortryllelsesbok.");
             var enchantment = plugin.enchants().definition(data.text(target, "book_enchant"));
             String group = data.text(cursor, "group");
             if (!group.isEmpty() && !group.equals(enchantment.group()))
-                throw new IllegalArgumentException("The rarities must match.");
+                throw new IllegalArgumentException("Sjeldenheten må være den samme.");
             if (kind.equals("arcane_dust")) {
                 if (data.number(target, "success") >= 100)
-                    throw new IllegalArgumentException("The tome already has 100% success.");
+                    throw new IllegalArgumentException("Boka har allerede 100 % sjanse.");
                 data.number(
                         target, "success", Math.min(100, data.number(target, "success") + value));
                 data.number(target, "destroy", Math.max(0, data.number(target, "destroy") - value));
@@ -162,17 +165,17 @@ public final class SpecialItems {
             return target;
         }
         if (!MaterialRules.equipment(target.getType()))
-            throw new IllegalArgumentException("This item requires equipment.");
+            throw new IllegalArgumentException("Denne må brukes på utstyr.");
         switch (kind) {
             case "aegis_scroll", "eternal_scroll" -> {
                 if (data.number(target, kind) > 0)
-                    throw new IllegalArgumentException("The item is already protected.");
+                    throw new IllegalArgumentException("Gjenstanden er allerede beskyttet.");
                 data.number(target, kind, 1);
             }
             case "slot_expander", "armor_core", "weapon_core", "tool_core" -> {
                 String name = target.getType().name();
                 if (kind.equals("armor_core") && !MaterialRules.armor(name))
-                    throw new IllegalArgumentException("Select an armor piece.");
+                    throw new IllegalArgumentException("Velg en rustningsdel.");
                 if (kind.equals("weapon_core")
                         && !(name.endsWith("_SWORD")
                                 || name.endsWith("_AXE")
@@ -180,29 +183,29 @@ public final class SpecialItems {
                                 || name.equals("TRIDENT")
                                 || name.equals("MACE")
                                 || name.endsWith("_SPEAR")))
-                    throw new IllegalArgumentException("Select a weapon.");
+                    throw new IllegalArgumentException("Velg et våpen.");
                 if (kind.equals("tool_core")
                         && !(name.endsWith("_PICKAXE")
                                 || name.endsWith("_SHOVEL")
                                 || name.endsWith("_HOE")
                                 || name.equals("FISHING_ROD")))
-                    throw new IllegalArgumentException("Select a tool.");
+                    throw new IllegalArgumentException("Velg et verktøy.");
                 int remaining = plugin.settings().maxSlots() - data.slots(target);
                 if (remaining <= 0)
                     throw new IllegalArgumentException(
-                            "The item already has the maximum number of slots.");
+                            "Gjenstanden har allerede så mange plasser som mulig.");
                 data.increment(target, "extra_slots", Math.min(value, remaining));
             }
             case "soul_crystal" -> data.increment(target, "souls", value);
             case "soul_harvester" -> {
                 if (data.number(target, "tracker_souls") > 0)
-                    throw new IllegalArgumentException("The item already has a soul harvester.");
+                    throw new IllegalArgumentException("Gjenstanden har allerede en sjelehøster.");
                 data.number(target, "tracker_souls", 1);
             }
             case "mining_counter", "angling_counter", "bounty_counter", "slayer_counter" -> {
                 String tracker = kind.substring(0, kind.length() - 8);
                 if (data.number(target, "tracker_" + tracker) > 0)
-                    throw new IllegalArgumentException("The item already has that counter.");
+                    throw new IllegalArgumentException("Gjenstanden har allerede den telleren.");
                 data.number(target, "tracker_" + tracker, 1);
             }
             case "unbinding_scroll" -> {
@@ -216,22 +219,22 @@ public final class SpecialItems {
                                                                 .removable())
                                 .toList();
                 if (removable.isEmpty())
-                    throw new IllegalArgumentException("The item has no extractable enchantments.");
+                    throw new IllegalArgumentException("Gjenstanden har ingen fortryllelser som kan tas ut.");
                 String id = removable.get(Numbers.random(0, removable.size() - 1));
                 ItemStack book =
                         plugin.enchants()
                                 .book(id, data.enchants(target).get(id), Math.min(100, value), 0);
                 if (!Inventories.fits(player, List.of(book)))
-                    throw new IllegalArgumentException("There is not enough inventory space.");
+                    throw new IllegalArgumentException("Du har ikke plass i ryggsekken.");
                 plugin.enchants().remove(target, id);
                 player.getInventory().addItem(book);
             }
             case "lore_sorter" -> data.render(target);
             case "name_tag_scroll" ->
                     throw new IllegalArgumentException(
-                            "Hold the equipment and use /ce rename <name> with a name tag scroll"
-                                    + " in your inventory.");
-            default -> throw new IllegalArgumentException("Right-click this item to use it.");
+                            "Hold utstyret og skriv /ce navn <navn> med en navnerull"
+                                    + " i ryggsekken.");
+            default -> throw new IllegalArgumentException("Høyreklikk for å bruke denne.");
         }
         data.render(target);
         return target;
@@ -239,10 +242,10 @@ public final class SpecialItems {
 
     public void rename(Player player, String name) {
         if (name.isBlank() || name.length() > 64)
-            throw new IllegalArgumentException("The name must contain 1 to 64 characters.");
+            throw new IllegalArgumentException("Navnet må ha 1 til 64 tegn.");
         ItemStack item = player.getInventory().getItemInMainHand();
         if (ItemData.empty(item) || !MaterialRules.equipment(item.getType()))
-            throw new IllegalArgumentException("Hold an equipment item.");
+            throw new IllegalArgumentException("Hold utstyret i hånden.");
         int tag = -1;
         for (int i = 0; i < 36; i++)
             if (plugin.items()
@@ -252,7 +255,7 @@ public final class SpecialItems {
                 break;
             }
         if (tag < 0)
-            throw new IllegalArgumentException("You need a name tag scroll in your inventory.");
+            throw new IllegalArgumentException("Du trenger en navnerull i ryggsekken.");
         ItemMeta meta = item.getItemMeta();
         meta.setDisplayName(Text.color(name));
         item.setItemMeta(meta);
@@ -272,7 +275,32 @@ public final class SpecialItems {
         return group.isEmpty() ? "COMMON" : group;
     }
 
+    private static final Map<String, String> NAMES =
+            Map.ofEntries(
+                    Map.entry("aegis_scroll", "Vernerull"),
+                    Map.entry("eternal_scroll", "Evighetsrull"),
+                    Map.entry("unbinding_scroll", "Løsningsrull"),
+                    Map.entry("arcane_dust", "Magisk støv"),
+                    Map.entry("sealed_dust", "Forseglet støv"),
+                    Map.entry("inert_ash", "Død aske"),
+                    Map.entry("rate_crystal", "Sjansekrystall"),
+                    Map.entry("name_tag_scroll", "Navnerull"),
+                    Map.entry("slot_expander", "Plassutvider"),
+                    Map.entry("armor_core", "Rustningskjerne"),
+                    Map.entry("weapon_core", "Våpenkjerne"),
+                    Map.entry("tool_core", "Verktøykjerne"),
+                    Map.entry("mining_counter", "Gruveteller"),
+                    Map.entry("angling_counter", "Fisketeller"),
+                    Map.entry("bounty_counter", "Spillerteller"),
+                    Map.entry("slayer_counter", "Monsterteller"),
+                    Map.entry("soul_harvester", "Sjelehøster"),
+                    Map.entry("soul_crystal", "Sjelekrystall"),
+                    Map.entry("lore_sorter", "Tekstrydder"),
+                    Map.entry("mystery_tome", "Mystisk bok"));
+
     public static String title(String input) {
+        String name = NAMES.get(input);
+        if (name != null) return name;
         StringJoiner result = new StringJoiner(" ");
         for (String word : input.split("_"))
             result.add(word.substring(0, 1).toUpperCase(Locale.ROOT) + word.substring(1));

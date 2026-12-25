@@ -1,45 +1,45 @@
 wayfarer:
-  title: Wayfarer Kit
+  title: 'Veifarer-utstyr'
   cooldown: 86400
   contents:
   - set:wayfarer
   - weapon:wayfarer_cleaver
 vanguard:
-  title: Vanguard Kit
+  title: 'Fortropp-utstyr'
   cooldown: 86400
   contents:
   - set:vanguard
   - weapon:vanguard_greataxe
   - weapon:vanguard_longsword
 wraith:
-  title: Wraith Kit
+  title: 'Gjenferd-utstyr'
   cooldown: 86400
   contents:
   - set:wraith
   - weapon:wraith_reaver
 warden:
-  title: Warden Kit
+  title: 'Vokter-utstyr'
   cooldown: 86400
   contents:
   - set:warden
 monarch:
-  title: Monarch Kit
+  title: 'Monark-utstyr'
   cooldown: 86400
   contents:
   - set:monarch
   - weapon:monarch_saber
 glacier:
-  title: Glacier Kit
+  title: 'Isbre-utstyr'
   cooldown: 86400
   contents:
   - set:glacier
 stormborn:
-  title: Stormborn Kit
+  title: 'Stormfødt-utstyr'
   cooldown: 86400
   contents:
   - set:stormborn
 arcanist:
-  title: Arcanist Kit
+  title: 'Magiker-utstyr'
   cooldown: 3600
   contents:
   - tome:COMMON

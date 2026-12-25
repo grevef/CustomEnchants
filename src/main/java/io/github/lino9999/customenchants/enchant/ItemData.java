@@ -12,7 +12,6 @@ import org.bukkit.persistence.PersistentDataType;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.StringJoiner;
@@ -134,17 +133,22 @@ public final class ItemData {
                             }
                         });
         if (number(item, "aegis_scroll") > 0)
-            generated.add(Text.color("&fProtected from failed tomes"));
-        if (number(item, "eternal_scroll") > 0) generated.add(Text.color("&eRetained on death"));
+            generated.add(Text.color("&fBeskyttet mot mislykkede bøker"));
+        if (number(item, "eternal_scroll") > 0) generated.add(Text.color("&eBeholdes når du dør"));
         if (number(item, "souls") > 0)
-            generated.add(Text.color("&bSouls: " + number(item, "souls")));
+            generated.add(Text.color("&bSjeler: " + number(item, "souls")));
         for (String tracker : List.of("mining", "angling", "bounty", "slayer", "souls")) {
             if (number(item, "tracker_" + tracker) > 0)
                 generated.add(
                         Text.color(
                                 "&7"
-                                        + tracker.substring(0, 1).toUpperCase(Locale.ROOT)
-                                        + tracker.substring(1)
+                                        + switch (tracker) {
+                                            case "mining" -> "Blokker gravd";
+                                            case "angling" -> "Fisk fanget";
+                                            case "bounty" -> "Spillere slått";
+                                            case "slayer" -> "Monstre drept";
+                                            default -> "Sjeler samlet";
+                                        }
                                         + ": "
                                         + number(item, "count_" + tracker)));
         }

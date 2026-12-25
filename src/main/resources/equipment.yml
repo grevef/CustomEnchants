@@ -1,11 +1,11 @@
 sets:
   wayfarer:
-    title: Wayfarer
+    title: 'Veifarer'
     required-set: ''
     pieces:
       helmet:
         material: DIAMOND_HELMET
-        title: '&dWayfarer Helmet'
+        title: '&dVeifarer hjelm'
         enchants:
         - protection:4
         - unbreaking:3
@@ -17,7 +17,7 @@ sets:
         - iron_sentinel:1-10
       chestplate:
         material: DIAMOND_CHESTPLATE
-        title: '&dWayfarer Chestplate'
+        title: '&dVeifarer brystplate'
         enchants:
         - protection:4
         - unbreaking:3
@@ -28,7 +28,7 @@ sets:
         - axe_bulwark:1-4
       leggings:
         material: DIAMOND_LEGGINGS
-        title: '&dWayfarer Leggings'
+        title: '&dVeifarer bukser'
         enchants:
         - protection:4
         - unbreaking:3
@@ -39,7 +39,7 @@ sets:
         - clear_mind:1-3
       boots:
         material: DIAMOND_BOOTS
-        title: '&dWayfarer Boots'
+        title: '&dVeifarer støvler'
         enchants:
         - protection:4
         - unbreaking:3
@@ -56,12 +56,12 @@ sets:
         actions:
         - cancel_event
   vanguard:
-    title: Vanguard
+    title: 'Fortropp'
     required-set: ''
     pieces:
       helmet:
         material: DIAMOND_HELMET
-        title: '&dVanguard Helmet'
+        title: '&dFortropp hjelm'
         enchants:
         - protection:4
         - unbreaking:3
@@ -71,7 +71,7 @@ sets:
         - axe_bulwark:1-4
       chestplate:
         material: DIAMOND_CHESTPLATE
-        title: '&dVanguard Chestplate'
+        title: '&dFortropp brystplate'
         enchants:
         - protection:4
         - unbreaking:3
@@ -82,7 +82,7 @@ sets:
         - sidestep:1-5
       leggings:
         material: DIAMOND_LEGGINGS
-        title: '&dVanguard Leggings'
+        title: '&dFortropp bukser'
         enchants:
         - protection:4
         - unbreaking:3
@@ -93,7 +93,7 @@ sets:
         - thorn_mirror:1-2
       boots:
         material: DIAMOND_BOOTS
-        title: '&dVanguard Boots'
+        title: '&dFortropp støvler'
         enchants:
         - protection:4
         - unbreaking:3
@@ -131,12 +131,12 @@ sets:
         - purge_potion | WEAKNESS -> attacker
         - purge_potion | SLOW_DIGGING -> attacker
   wraith:
-    title: Wraith
+    title: 'Gjenferd'
     required-set: ''
     pieces:
       helmet:
         material: DIAMOND_HELMET
-        title: '&dWraith Helmet'
+        title: '&dGjenferd hjelm'
         enchants:
         - protection:4
         - unbreaking:3
@@ -146,7 +146,7 @@ sets:
         - axe_bulwark:1-4
       chestplate:
         material: DIAMOND_CHESTPLATE
-        title: '&dWraith Chestplate'
+        title: '&dGjenferd brystplate'
         enchants:
         - protection:4
         - unbreaking:3
@@ -157,7 +157,7 @@ sets:
         - axe_bulwark:1-4
       leggings:
         material: DIAMOND_LEGGINGS
-        title: '&dWraith Leggings'
+        title: '&dGjenferd bukser'
         enchants:
         - protection:4
         - unbreaking:3
@@ -168,7 +168,7 @@ sets:
         - axe_bulwark:1-4
       boots:
         material: DIAMOND_BOOTS
-        title: '&dWraith Boots'
+        title: '&dGjenferd støvler'
         enchants:
         - protection:4
         - unbreaking:3
@@ -184,12 +184,12 @@ sets:
         actions:
         - boost_damage | 25
   warden:
-    title: Warden
+    title: 'Vokter'
     required-set: ''
     pieces:
       helmet:
         material: DIAMOND_HELMET
-        title: '&dWarden Helmet'
+        title: '&dVokter hjelm'
         enchants:
         - protection:4
         - unbreaking:3
@@ -203,7 +203,7 @@ sets:
         - crossbow_mastery:1-4
       chestplate:
         material: DIAMOND_CHESTPLATE
-        title: '&dWarden Chestplate'
+        title: '&dVokter brystplate'
         enchants:
         - protection:4
         - unbreaking:3
@@ -217,7 +217,7 @@ sets:
         - tempered_plate:1-3
       leggings:
         material: DIAMOND_LEGGINGS
-        title: '&dWarden Leggings'
+        title: '&dVokter bukser'
         enchants:
         - protection:4
         - unbreaking:3
@@ -232,7 +232,7 @@ sets:
         - thorn_mirror:1-2
       boots:
         material: DIAMOND_BOOTS
-        title: '&dWarden Boots'
+        title: '&dVokter støvler'
         enchants:
         - protection:4
         - unbreaking:3
@@ -257,12 +257,12 @@ sets:
         actions:
         - reduce_damage | 25
   monarch:
-    title: Monarch
+    title: 'Monark'
     required-set: ''
     pieces:
       helmet:
         material: DIAMOND_HELMET
-        title: '&dMonarch Helmet'
+        title: '&dMonark hjelm'
         enchants:
         - protection:4
         - unbreaking:3
@@ -277,7 +277,7 @@ sets:
         - mist_veil:1-8
       chestplate:
         material: DIAMOND_CHESTPLATE
-        title: '&dMonarch Chestplate'
+        title: '&dMonark brystplate'
         enchants:
         - protection:4
         - unbreaking:3
@@ -289,7 +289,7 @@ sets:
         - crossbow_mastery:1-4
       leggings:
         material: DIAMOND_LEGGINGS
-        title: '&dMonarch Leggings'
+        title: '&dMonark bukser'
         enchants:
         - protection:4
         - unbreaking:3
@@ -302,7 +302,7 @@ sets:
         - thorn_mirror:1-2
       boots:
         material: DIAMOND_BOOTS
-        title: '&dMonarch Boots'
+        title: '&dMonark støvler'
         enchants:
         - protection:4
         - unbreaking:3
@@ -339,12 +339,12 @@ sets:
         actions:
         - cancel_event
   glacier:
-    title: Glacier
+    title: 'Isbre'
     required-set: ''
     pieces:
       helmet:
         material: DIAMOND_HELMET
-        title: '&dGlacier Helmet'
+        title: '&dIsbre hjelm'
         enchants:
         - protection:4
         - unbreaking:3
@@ -355,7 +355,7 @@ sets:
         - tempered_plate:1-3
       chestplate:
         material: DIAMOND_CHESTPLATE
-        title: '&dGlacier Chestplate'
+        title: '&dIsbre brystplate'
         enchants:
         - protection:4
         - unbreaking:3
@@ -367,7 +367,7 @@ sets:
         - axe_bulwark:1-4
       leggings:
         material: DIAMOND_LEGGINGS
-        title: '&dGlacier Leggings'
+        title: '&dIsbre bukser'
         enchants:
         - protection:4
         - unbreaking:3
@@ -378,7 +378,7 @@ sets:
         - clear_mind:1-3
       boots:
         material: DIAMOND_BOOTS
-        title: '&dGlacier Boots'
+        title: '&dIsbre støvler'
         enchants:
         - protection:4
         - unbreaking:3
@@ -401,12 +401,12 @@ sets:
         actions:
         - reduce_damage | 10
   stormborn:
-    title: Stormborn
+    title: 'Stormfødt'
     required-set: ''
     pieces:
       helmet:
         material: DIAMOND_HELMET
-        title: '&dStormborn Helmet'
+        title: '&dStormfødt hjelm'
         enchants:
         - protection:4
         - unbreaking:3
@@ -419,7 +419,7 @@ sets:
         - tempered_plate:1-3
       chestplate:
         material: DIAMOND_CHESTPLATE
-        title: '&dStormborn Chestplate'
+        title: '&dStormfødt brystplate'
         enchants:
         - protection:4
         - unbreaking:3
@@ -431,7 +431,7 @@ sets:
         - axe_bulwark:1-4
       leggings:
         material: DIAMOND_LEGGINGS
-        title: '&dStormborn Leggings'
+        title: '&dStormfødt bukser'
         enchants:
         - protection:4
         - unbreaking:3
@@ -443,7 +443,7 @@ sets:
         - axe_bulwark:1-4
       boots:
         material: DIAMOND_BOOTS
-        title: '&dStormborn Boots'
+        title: '&dStormfødt støvler'
         enchants:
         - protection:4
         - unbreaking:3
@@ -471,12 +471,12 @@ sets:
 
 weapons:
   wayfarer_cleaver:
-    title: Wayfarer Cleaver
+    title: 'Veifarer kløver'
     required-set: wayfarer
     pieces:
       weapon:
         material: DIAMOND_AXE
-        title: '&dWayfarer Cleaver'
+        title: '&dVeifarer kløver'
         enchants:
         - soul_siphon:1-3
         - sharpness:5
@@ -488,12 +488,12 @@ weapons:
         actions:
         - boost_damage | 10
   vanguard_greataxe:
-    title: Vanguard Greataxe
+    title: 'Fortropp storøks'
     required-set: vanguard
     pieces:
       weapon:
         material: DIAMOND_AXE
-        title: '&dVanguard Greataxe'
+        title: '&dFortropp storøks'
         enchants:
         - soul_siphon:1-5
         - null_pulse:1-3
@@ -506,12 +506,12 @@ weapons:
         actions:
         - mend_armor | [rand:-3..-1]
   vanguard_longsword:
-    title: Vanguard Longsword
+    title: 'Fortropp langsverd'
     required-set: vanguard
     pieces:
       weapon:
         material: DIAMOND_SWORD
-        title: '&dVanguard Longsword'
+        title: '&dFortropp langsverd'
         enchants:
         - soul_siphon:1-5
         - null_pulse:1-3
@@ -524,12 +524,12 @@ weapons:
         actions:
         - boost_damage | 7.5
   wraith_reaver:
-    title: Wraith Reaver
+    title: 'Gjenferd ljå'
     required-set: wraith
     pieces:
       weapon:
         material: DIAMOND_SWORD
-        title: '&dWraith Reaver'
+        title: '&dGjenferd ljå'
         enchants:
         - sharpness:5
         - unbreaking:3
@@ -540,12 +540,12 @@ weapons:
         actions:
         - boost_damage | 10
   monarch_saber:
-    title: Monarch Saber
+    title: 'Monark sabel'
     required-set: monarch
     pieces:
       weapon:
         material: DIAMOND_SWORD
-        title: '&dMonarch Saber'
+        title: '&dMonark sabel'
         enchants:
         - sharpness:5
         - unbreaking:3
