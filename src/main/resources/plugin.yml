@@ -19,6 +19,7 @@ commands:
     aliases:
     - ce
     - cenchants
+    - fortryllelser
 permissions:
   customenchants.help:
     default: true
@@ -42,10 +43,10 @@ permissions:
     default: true
     description: Allows opening the armor sets preview menu.
   customenchants.kits:
-    default: true
+    default: op
     description: Allows opening the kits menu.
   customenchants.kit:
-    default: true
+    default: op
     description: Allows claiming permitted kits.
   customenchants.rename:
     default: true

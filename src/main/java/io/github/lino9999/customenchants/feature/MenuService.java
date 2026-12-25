@@ -69,8 +69,8 @@ public final class MenuService implements Listener {
         if (!Set.of("shop", "enchants", "admin", "tinkerer", "alchemist", "sets", "kits")
                 .contains(mode)) throw new IllegalArgumentException("Unknown menu: " + mode);
         if (!player.hasPermission("customenchants." + mode))
-            throw new IllegalArgumentException("You do not have permission to open this menu.");
-        Menu menu = create(player, mode, "CustomEnchants | " + SpecialItems.title(mode), 54);
+            throw new IllegalArgumentException("Du har ikke tilgang til denne menyen.");
+        Menu menu = create(player, mode, "Fortryllelser | " + menuTitle(mode), 54);
         if (mode.equals("shop")) {
             int slot = 10;
             for (var group : plugin.settings().groups().values()) {
@@ -80,15 +80,15 @@ public final class MenuService implements Listener {
                         icon(
                                 Material.ENCHANTED_BOOK,
                                 group.color() + group.name(),
-                                "&7Cost: " + group.cost() + " " + group.currency(),
-                                "&eClick to buy a random tome."));
+                                "&fPris: " + group.cost() + " " + currency(group.currency()),
+                                "&eKlikk for å kjøpe en tilfeldig bok."));
                 menu.actions.put(
                         target,
                         () -> {
                             ItemStack book = plugin.enchants().randomBook(group.id());
                             if (!Inventories.fits(player, List.of(book)))
                                 throw new IllegalArgumentException(
-                                        "There is not enough inventory space.");
+                                        "Du har ikke plass i ryggsekken.");
                             PaymentService.charge(player, group);
                             player.getInventory().addItem(book);
                             plugin.message(player, "purchase");
@@ -99,20 +99,20 @@ public final class MenuService implements Listener {
                     13,
                     icon(
                             Material.BOOK,
-                            "&dSelect items in your inventory",
+                            "&bVelg gjenstander i ryggsekken din",
                             mode.equals("tinkerer")
-                                    ? "&7Select custom tomes or enchanted equipment."
-                                    : "&7Select two identical tomes or matching arcane dust.",
-                            "&7Click selected items again to deselect."));
+                                    ? "&fVelg fortryllelsesbøker eller fortryllet utstyr. De blir brukt opp."
+                                    : "&fVelg to like bøker eller to like magiske støv.",
+                            "&fKlikk en gang til for å angre valget."));
             menu.inventory.setItem(
                     31,
                     icon(
                             Material.LIME_DYE,
-                            "&aConfirm exchange",
-                            "&7Combiner cost: "
-                                    + plugin.settings().alchemistCost()
-                                    + " experience points",
-                            "&eClick to confirm."));
+                            "&aBekreft byttet",
+                            mode.equals("tinkerer")
+                                    ? "&fDu får erfaring for gjenstandene."
+                                    : "&fPris: " + plugin.settings().alchemistCost() + " erfaringspoeng",
+                            "&eKlikk for å bekrefte."));
             menu.actions.put(31, () -> trade(player, menu));
         } else if (mode.equals("enchants") || mode.equals("admin")) {
             List<EnchantDefinition> list = new ArrayList<>(plugin.settings().enchants().values());
@@ -128,18 +128,18 @@ public final class MenuService implements Listener {
                             if (mode.equals("admin")) {
                                 if (!player.hasPermission("customenchants.admin"))
                                     throw new IllegalArgumentException(
-                                            "You do not have permission.");
+                                            "Du har ikke tilgang.");
                                 Inventories.give(player, List.of(book));
                             } else info(player, enchant.id());
                         });
             }
             int current = page;
             if (page > 0) {
-                menu.inventory.setItem(45, icon(Material.ARROW, "&ePrevious page"));
+                menu.inventory.setItem(45, icon(Material.ARROW, "&eForrige side"));
                 menu.actions.put(45, () -> open(player, mode, current - 1));
             }
             if (page < lastPage) {
-                menu.inventory.setItem(53, icon(Material.ARROW, "&eNext page"));
+                menu.inventory.setItem(53, icon(Material.ARROW, "&eNeste side"));
                 menu.actions.put(53, () -> open(player, mode, current + 1));
             }
         } else if (mode.equals("sets")) {
@@ -150,7 +150,7 @@ public final class MenuService implements Listener {
                 menu.actions.put(
                         slot++,
                         () -> {
-                            Menu preview = create(player, "preview", "CustomEnchants | " + id, 27);
+                            Menu preview = create(player, "preview", "Fortryllelser | " + plugin.settings().sets().get(id).name(), 27);
                             for (int i = 0; i < equipment.size(); i++)
                                 preview.inventory.setItem(10 + i, equipment.get(i));
                             player.openInventory(preview.inventory);
@@ -165,8 +165,8 @@ public final class MenuService implements Listener {
                         icon(
                                 Material.CHEST,
                                 "&d" + kit.name(),
-                                "&7Cooldown: " + kit.cooldownSeconds() + " seconds",
-                                "&eClick to claim /ce kit " + kit.id()));
+                                "&fVentetid: " + kit.cooldownSeconds() / 3600 + " timer",
+                                "&eKlikk for å hente: /ce kit " + kit.id()));
                 menu.actions.put(
                         slot++,
                         () -> {
@@ -180,18 +180,18 @@ public final class MenuService implements Listener {
 
     public void info(Player player, String id) {
         EnchantDefinition e = plugin.enchants().definition(id);
-        Menu menu = create(player, "info", "CustomEnchants | " + e.name(), 27);
+        Menu menu = create(player, "info", "Fortryllelser | " + e.name(), 27);
         menu.inventory.setItem(13, plugin.enchants().book(e.id(), e.maxLevel(), 100, 0));
-        menu.inventory.setItem(22, icon(Material.ARROW, "&eBack"));
+        menu.inventory.setItem(22, icon(Material.ARROW, "&eTilbake"));
         menu.actions.put(22, () -> open(player, "enchants"));
         player.openInventory(menu.inventory);
     }
 
     public void editor(Player player, String id) {
         if (!player.hasPermission("customenchants.editor"))
-            throw new IllegalArgumentException("You do not have permission to edit enchantments.");
+            throw new IllegalArgumentException("Du har ikke tilgang til å endre fortryllelser.");
         EnchantDefinition enchantment = plugin.enchants().definition(id);
-        Menu menu = create(player, "editor", "CustomEnchants | Edit " + enchantment.name(), 54);
+        Menu menu = create(player, "editor", "Fortryllelser | Endre " + enchantment.name(), 54);
         int slot = 0;
         for (var entry : new TreeMap<>(enchantment.levels()).entrySet()) {
             int level = entry.getKey();
@@ -200,15 +200,15 @@ public final class MenuService implements Listener {
                     slot,
                     icon(
                             Material.ENCHANTED_BOOK,
-                            "&dTier " + level,
-                            "&7Rate: " + entry.getValue().chance() + "%",
-                            "&7Delay: " + entry.getValue().cooldown() + " seconds",
-                            "&eClick to cycle activation rate by 5%."));
+                            "&bNivå " + level,
+                            "&fSjanse: " + entry.getValue().chance() + "%",
+                            "&fVentetid: " + entry.getValue().cooldown() + " sekunder",
+                            "&eKlikk for å øke sjansen med 5 %."));
             menu.actions.put(
                     slot++,
                     () -> {
                         if (!player.hasPermission("customenchants.editor"))
-                            throw new IllegalArgumentException("You do not have permission.");
+                            throw new IllegalArgumentException("Du har ikke tilgang.");
                         editChance(id, level, (entry.getValue().chance() + 5) % 105);
                         editor(player, id);
                     });
@@ -238,18 +238,18 @@ public final class MenuService implements Listener {
             }
         } catch (Exception error) {
             throw new IllegalArgumentException(
-                    "The edit could not be saved: " + error.getMessage());
+                    "Endringen ble ikke lagret: " + error.getMessage());
         }
     }
 
     private void trade(Player player, Menu menu) {
         if (!player.hasPermission("customenchants." + menu.mode))
-            throw new IllegalArgumentException("You do not have permission.");
-        if (menu.selected.isEmpty()) throw new IllegalArgumentException("Select items first.");
+            throw new IllegalArgumentException("Du har ikke tilgang.");
+        if (menu.selected.isEmpty()) throw new IllegalArgumentException("Velg gjenstander først.");
         for (var entry : menu.selected.entrySet())
             if (!Objects.equals(player.getInventory().getItem(entry.getKey()), entry.getValue()))
                 throw new IllegalArgumentException(
-                        "Your inventory changed. Select the items again.");
+                        "Ryggsekken din er endret. Velg gjenstandene på nytt.");
         List<ItemStack> selected = new ArrayList<>(menu.selected.values());
         ItemStack reward = null;
         int experience = 0;
@@ -258,7 +258,7 @@ public final class MenuService implements Listener {
                 boolean book = plugin.items().text(item, "kind").equals("book");
                 if (!book && plugin.items().enchants(item).isEmpty())
                     throw new IllegalArgumentException(
-                            "Only custom tomes and enchanted equipment can be recycled.");
+                            "Bare fortryllelsesbøker og fortryllet utstyr kan gjenvinnes.");
                 experience =
                         (int)
                                 Math.min(
@@ -274,18 +274,18 @@ public final class MenuService implements Listener {
             }
         } else {
             if (selected.size() != 2)
-                throw new IllegalArgumentException("Select exactly two separate items.");
+                throw new IllegalArgumentException("Velg nøyaktig to gjenstander.");
             ItemStack first = selected.get(0), second = selected.get(1);
             String kind = plugin.items().text(first, "kind");
             if (!kind.equals(plugin.items().text(second, "kind")))
-                throw new IllegalArgumentException("The item types must match.");
+                throw new IllegalArgumentException("Gjenstandene må være av samme type.");
             if (kind.equals("book")) {
                 String id = plugin.items().text(first, "book_enchant");
                 int level = plugin.items().number(first, "book_level");
                 if (!id.equals(plugin.items().text(second, "book_enchant"))
                         || level != plugin.items().number(second, "book_level"))
                     throw new IllegalArgumentException(
-                            "Both tomes must have the same enchantment and tier.");
+                            "Begge bøkene må ha samme fortryllelse og nivå.");
                 reward =
                         plugin.enchants()
                                 .book(
@@ -300,7 +300,7 @@ public final class MenuService implements Listener {
             } else if (kind.equals("arcane_dust")) {
                 String group = plugin.items().text(first, "group");
                 if (!group.equals(plugin.items().text(second, "group")))
-                    throw new IllegalArgumentException("Both dust rarities must match.");
+                    throw new IllegalArgumentException("Begge støvene må ha samme sjeldenhet.");
                 reward =
                         plugin.specialItems()
                                 .create(
@@ -310,10 +310,10 @@ public final class MenuService implements Listener {
                                                 plugin.items().number(first, "value")
                                                         + plugin.items().number(second, "value")),
                                         group);
-            } else throw new IllegalArgumentException("Select two matching tomes or arcane dust.");
+            } else throw new IllegalArgumentException("Velg to like bøker eller to like magiske støv.");
             if (Experience.total(player) < plugin.settings().alchemistCost())
                 throw new IllegalArgumentException(
-                        "You need " + plugin.settings().alchemistCost() + " experience points.");
+                        "Du trenger " + plugin.settings().alchemistCost() + " erfaringspoeng.");
         }
         ItemStack[] before = player.getInventory().getStorageContents();
         ItemStack[] copy =
@@ -331,7 +331,7 @@ public final class MenuService implements Listener {
         }
         if (reward != null && !Inventories.fits(player, List.of(reward))) {
             player.getInventory().setStorageContents(copy);
-            throw new IllegalArgumentException("There is not enough inventory space.");
+            throw new IllegalArgumentException("Du har ikke plass i ryggsekken.");
         }
         if (reward != null) {
             Experience.spend(player, plugin.settings().alchemistCost());
@@ -358,7 +358,7 @@ public final class MenuService implements Listener {
                 ItemStack item = player.getInventory().getItem(slot);
                 if (ItemData.empty(item)) return;
                 if (menu.selected.remove(slot) == null) menu.selected.put(slot, item.clone());
-                player.sendMessage(Text.color("&dSelected items: " + menu.selected.size()));
+                player.sendMessage(Text.color("&bValgte gjenstander: &f" + menu.selected.size()));
                 return;
             }
             Runnable action = menu.actions.get(event.getRawSlot());
@@ -385,7 +385,7 @@ public final class MenuService implements Listener {
                                                 && !player.hasPermission(
                                                         "customenchants." + menu.mode))
                                             throw new IllegalArgumentException(
-                                                    "You do not have permission to use this menu.");
+                                                    "Du har ikke tilgang til denne menyen.");
                                         action.run();
                                     } catch (IllegalArgumentException error) {
                                         player.sendMessage(Text.color("&c" + error.getMessage()));
@@ -399,6 +399,26 @@ public final class MenuService implements Listener {
     @EventHandler
     public void drag(InventoryDragEvent event) {
         if (event.getView().getTopInventory().getHolder() instanceof Menu) event.setCancelled(true);
+    }
+
+    private static String menuTitle(String mode) {
+        return switch (mode) {
+            case "shop" -> "Butikk";
+            case "tinkerer" -> "Gjenvinning";
+            case "alchemist" -> "Kombinering";
+            case "sets" -> "Rustningssett";
+            case "kits" -> "Utstyr";
+            case "admin" -> "Stab";
+            default -> "Alle";
+        };
+    }
+
+    private static String currency(String id) {
+        return switch (id) {
+            case "MONEY" -> "kr";
+            case "LEVELS" -> "erfaringsnivåer";
+            default -> "erfaringspoeng";
+        };
     }
 
     private Menu create(Player player, String mode, String title, int size) {

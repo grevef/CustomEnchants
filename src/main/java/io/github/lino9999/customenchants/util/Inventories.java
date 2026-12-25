@@ -21,7 +21,7 @@ public final class Inventories {
 
     public static void give(Player player, Collection<ItemStack> items) {
         if (!fits(player, items))
-            throw new IllegalArgumentException("There is not enough inventory space.");
+            throw new IllegalArgumentException("Du har ikke plass i ryggsekken.");
         for (ItemStack item : items) player.getInventory().addItem(item.clone());
     }
 }

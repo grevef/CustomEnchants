@@ -26,16 +26,41 @@ public final class EnchantService {
         this.data = data;
     }
 
+    private static final Map<String, String> MATERIALS =
+            Map.ofEntries(
+                    Map.entry("SWORDS", "sverd"),
+                    Map.entry("AXES", "økser"),
+                    Map.entry("ARMOR", "rustning"),
+                    Map.entry("BOW", "bue"),
+                    Map.entry("CROSSBOW", "armbrøst"),
+                    Map.entry("PICKAXES", "hakker"),
+                    Map.entry("TRIDENT", "trefork"),
+                    Map.entry("BOOTS", "støvler"),
+                    Map.entry("FISHING_ROD", "fiskestang"),
+                    Map.entry("SHOVELS", "spader"),
+                    Map.entry("ELYTRA", "elytra"),
+                    Map.entry("CHESTPLATES", "brystplater"),
+                    Map.entry("HOES", "grev"),
+                    Map.entry("HELMETS", "hjelmer"),
+                    Map.entry("TOOLS", "verktøy"),
+                    Map.entry("LEGGINGS", "bukser"),
+                    Map.entry("GOAT_HORN", "bukkehorn"));
+
+    private String name(String id) {
+        EnchantDefinition found = plugin.settings().enchants().get(id);
+        return found == null ? id : found.name();
+    }
+
     public EnchantDefinition definition(String id) {
         EnchantDefinition result = plugin.settings().enchants().get(id.toLowerCase(Locale.ROOT));
-        if (result == null) throw new IllegalArgumentException("Unknown enchantment: " + id);
+        if (result == null) throw new IllegalArgumentException("Ukjent fortryllelse: " + id);
         return result;
     }
 
     public ItemStack book(String id, int level, int success, int destroy) {
         EnchantDefinition e = definition(id);
         if (!e.levels().containsKey(level))
-            throw new IllegalArgumentException("Invalid level for " + id + ".");
+            throw new IllegalArgumentException("Ugyldig nivå for " + id + ".");
         ItemStack item = new ItemStack(Material.ENCHANTED_BOOK);
         data.text(item, "kind", "book");
         data.text(item, "book_enchant", id);
@@ -57,11 +82,21 @@ public final class EnchantService {
                                 + Text.roman(data.number(item, "book_level"))));
         meta.setLore(
                 List.of(
-                        Text.color("&7" + e.description()),
-                        Text.color("&aSuccess: " + data.number(item, "success") + "%"),
-                        Text.color("&cDestroy: " + data.number(item, "destroy") + "%"),
-                        Text.color("&7Applies to: " + String.join(", ", e.materials())),
-                        Text.color("&eDrag onto equipment to apply.")));
+                        Text.color("&f" + e.description()),
+                        Text.color("&aSjanse for å lykkes: " + data.number(item, "success") + " %"),
+                        Text.color(
+                                plugin.settings().destroyOnFailure()
+                                        ? "&cKan ødelegge utstyret: "
+                                                + data.number(item, "destroy")
+                                                + " %"
+                                        : "&fUtstyret blir aldri ødelagt."),
+                        Text.color("&fPasser til: "
+                                        + String.join(
+                                                ", ",
+                                                e.materials().stream()
+                                                        .map(m -> MATERIALS.getOrDefault(m, m))
+                                                        .toList())),
+                        Text.color("&eDra boka over utstyret for å bruke den.")));
         item.setItemMeta(meta);
     }
 
@@ -72,7 +107,7 @@ public final class EnchantService {
                         .toList();
         if (available.isEmpty())
             throw new IllegalArgumentException(
-                    "No obtainable enchantments in group " + group + ".");
+                    "Ingen fortryllelser i gruppen " + group + ".");
         EnchantDefinition e = available.get(Numbers.random(0, available.size() - 1));
         List<Integer> levels = new ArrayList<>(e.levels().keySet());
         return book(
@@ -86,25 +121,25 @@ public final class EnchantService {
         if (ItemData.empty(item)
                 || item.getAmount() != 1
                 || !MaterialRules.matches(item.getType(), e.materials()))
-            return "This enchantment cannot be applied to that item.";
-        if (!e.levels().containsKey(level)) return "Invalid enchantment level.";
+            return "Fortryllelsen passer ikke på den gjenstanden.";
+        if (!e.levels().containsKey(level)) return "Ugyldig nivå.";
         Map<String, Integer> existing = data.enchants(item);
         if (existing.getOrDefault(e.id(), 0) >= level)
-            return "The item already has this enchantment at an equal or higher level.";
+            return "Gjenstanden har allerede denne fortryllelsen på samme eller høyere nivå.";
         if (!existing.containsKey(e.id()) && existing.size() >= data.slots(item))
-            return "The item has no available enchantment slots.";
+            return "Gjenstanden har ikke plass til flere fortryllelser.";
         for (String conflict : e.conflicts())
-            if (existing.containsKey(conflict)) return "Conflicts with " + conflict + ".";
+            if (existing.containsKey(conflict)) return "Kan ikke brukes sammen med " + name(conflict) + ".";
         for (String id : existing.keySet()) {
             EnchantDefinition other = plugin.settings().enchants().get(id);
             if (other != null && other.conflicts().contains(e.id()))
-                return "Conflicts with " + id + ".";
+                return "Kan ikke brukes sammen med " + name(id) + ".";
         }
         for (String requirement : e.requires()) {
             String[] pair = requirement.split(":");
             if (existing.getOrDefault(pair[0], 0)
                     < (pair.length > 1 ? Integer.parseInt(pair[1]) : 1))
-                return "Requires " + requirement + ".";
+                return "Krever " + name(pair[0]) + ".";
         }
         return null;
     }
@@ -125,7 +160,7 @@ public final class EnchantService {
     public void remove(ItemStack item, String id) {
         Map<String, Integer> values = data.enchants(item);
         if (values.remove(id) == null)
-            throw new IllegalArgumentException("This item does not have " + id + ".");
+            throw new IllegalArgumentException("Gjenstanden har ikke " + name(id) + ".");
         data.enchants(item, values);
     }
 }
